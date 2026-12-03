@@ -14,6 +14,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.media.MediaRecorder
@@ -281,14 +283,11 @@ class FloatingService : Service() {
     private fun showBubble() {
         val size = dp(container.settings.current.floatSize.coerceIn(36, 72).toFloat())
         val v = ImageView(this).apply {
-            setImageResource(R.drawable.ic_iris_mark)
-            setColorFilter(android.graphics.Color.WHITE)
-            val pad = size / 4; setPadding(pad, pad, pad, pad)
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
             elevation = dp(6f).toFloat()
             alpha = 0f; scaleX = 0.4f; scaleY = 0.4f
             contentDescription = "小海兔AI"
         }
+        applyBubbleLook(v, size)
         val sw = resources.displayMetrics.widthPixels
         bubbleLp = WindowManager.LayoutParams(
             size, size, overlayType(),
@@ -344,21 +343,55 @@ class FloatingService : Service() {
         dockedLeft = false
         v.animate().alpha(0.95f).scaleX(1f).scaleY(1f).setInterpolator(OvershootInterpolator(2f)).setDuration(320).start()
         schedulePeek()
-        // Beta3：设置里改小球大小，马上生效
+        // Beta3/Beta3.1：设置里改小球大小、图案或背景色，马上生效
         scope.launch {
+            var lookKey = ""
             container.settings.settings.collect { st ->
                 val px = dp(st.floatSize.coerceIn(36, 72).toFloat())
                 val b = bubble ?: return@collect
+                val key = "${st.floatSize}|${st.floatIconPath}|${st.floatColor}"
+                if (key == lookKey) return@collect
+                lookKey = key
                 if (bubbleLp.width != px) {
-                    bubbleLp.width = px; bubbleLp.height = px
-                    val pad = px / 4; b.setPadding(pad, pad, pad, pad)
                     bubbleLp.x = FloatingLogic.edgeX(dockedLeft, px, resources.displayMetrics.widthPixels, dp(8f), peek = false)
-                    runCatching { wm.updateViewLayout(b, bubbleLp) }
-                    schedulePeek()
                 }
+                applyBubbleLook(b, px)
+                runCatching { wm.updateViewLayout(b, bubbleLp) }
+                schedulePeek()
             }
         }
     }
+
+    /** 悬浮球外观：自选图片（圆形裁剪的 PNG）或默认品牌图标；背景 = 单色 / 透明 / 默认品牌渐变。 */
+    private fun applyBubbleLook(v: ImageView, px: Int) {
+        val st = container.settings.current
+        val bmp = st.floatIconPath?.let { decodeBubbleBitmap(java.io.File(it), px) }
+        if (bmp != null) {
+            v.setImageBitmap(bmp)
+            v.colorFilter = null
+            val pad = px / 10; v.setPadding(pad, pad, pad, pad)
+        } else {
+            v.setImageResource(R.drawable.ic_iris_mark)
+            v.setColorFilter(android.graphics.Color.WHITE)
+            val pad = px / 4; v.setPadding(pad, pad, pad, pad)
+        }
+        v.background = when {
+            st.floatColor != null -> GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(st.floatColor.toInt()) }
+            bmp == null -> GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
+            else -> null
+        }
+        if (::bubbleLp.isInitialized) { bubbleLp.width = px; bubbleLp.height = px }
+    }
+
+    /** 解码自选悬浮球图片并按窗口尺寸等比降采样（失败返回 null，回退默认图标）。 */
+    private fun decodeBubbleBitmap(f: java.io.File, px: Int): Bitmap? = runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(f.path, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= px && bounds.outHeight / (sample * 2) >= px) sample *= 2
+        BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
+    }.getOrNull()
 
     /** 小球横向滑到 [targetX]（带减速曲线）。 */
     private fun slideTo(targetX: Int, ms: Long, done: () -> Unit = {}) {

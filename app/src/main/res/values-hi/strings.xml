@@ -95,7 +95,7 @@
     <string name="kb251_embed_not_downloaded">डाउनलोड नहीं</string>
     <string name="kb252_embed_qwen_q4">ज्ञानकोष अर्थ-खोज, चीनी के लिए बेहतर, Q4 कम मेमोरी</string>
     <string name="kb252_embed_gemma_q4">ज्ञानकोष अर्थ-खोज, सबसे छोटा, Q4 कम मेमोरी</string>
-    <string name="ws233_loc_downloads">Download/IRIDIS</string>
+    <string name="ws233_loc_downloads">Download/小海兔AI</string>
     <string name="ws233_loc_private">ऐप-निजी</string>
     <string name="ws233_loc_custom">कस्टम</string>
     <string name="ws233_custom_row">कस्टम स्थान…</string>
@@ -681,11 +681,11 @@
     <string name="agent_82e503">टूल और अनुमतियाँ</string>
     <string name="agent_3c92e3">एजेंट केवल इसी वर्कस्पेस तक पहुँच सकता है; बदलाव से पहले बैकअप होता है और पिछले 20 चरण पलटे जा सकते हैं।</string>
     <string name="agent_c637d6">वर्कस्पेस का स्थान</string>
-    <string name="agent_6b1d8b">डिफ़ॉल्ट \"Download/IRIDIS/workspace\" है, फ़ाइल मैनेजर में दिखता है; स्थान बदलने से मौजूदा फ़ाइलें नहीं हटतीं।</string>
+    <string name="agent_6b1d8b">डिफ़ॉल्ट \"Download/小海兔AI/workspace\" है, फ़ाइल मैनेजर में दिखता है; स्थान बदलने से मौजूदा फ़ाइलें नहीं हटतीं।</string>
     <string name="agent_4365e4">इस फ़ोल्डर की अनुमति दें (विकल्प)</string>
-    <string name="agent_51ab4f">Download/IRIDIS की एक बार अनुमति दें ताकि एजेंट workspace में रखी फ़ाइलें पढ़-लिख सके; \"सभी फ़ाइलों की पहुँच\" चालू हो तो ज़रूरी नहीं।</string>
+    <string name="agent_51ab4f">Download/小海兔AI की एक बार अनुमति दें ताकि एजेंट workspace में रखी फ़ाइलें पढ़-लिख सके; \"सभी फ़ाइलों की पहुँच\" चालू हो तो ज़रूरी नहीं।</string>
     <string name="agent_107ee5">अनुमति मिली: एजेंट आपकी रखी फ़ाइलें पढ़-लिख सकता है</string>
-    <string name="agent_4c8ee5">कृपया Download/IRIDIS फ़ोल्डर चुनें (दूसरे फ़ोल्डर काम नहीं करेंगे; एजेंट केवल उसके workspace तक पहुँचता है)</string>
+    <string name="agent_4c8ee5">कृपया Download/小海兔AI फ़ोल्डर चुनें (दूसरे फ़ोल्डर काम नहीं करेंगे; एजेंट केवल उसके workspace तक पहुँचता है)</string>
     <string name="agent_f89c73">वास्तविक पथ: %1$s</string>
     <string name="agent_f0789e">मोड</string>
     <string name="agent_28a44c">एजेंट मोड</string>
@@ -955,8 +955,8 @@
     <string name="files_9f2ce6">दूसरे ऐप में खोलें</string>
     <string name="files_096449">व्यू</string>
     <string name="files_8a8b89">सिस्टम</string>
-    <string name="files_b1e01a">बंद · सिर्फ़ 小海兔AI की बनाई फ़ाइलें दिखती हैं। Download/IRIDIS में रखे मॉडल और फ़ाइलें देखने के लिए टैप करके सिस्टम सेटिंग में चालू करें</string>
-    <string name="files_28bcd7">Download/IRIDIS नहीं मिला</string>
+    <string name="files_b1e01a">बंद · सिर्फ़ 小海兔AI की बनाई फ़ाइलें दिखती हैं। Download/小海兔AI में रखे मॉडल और फ़ाइलें देखने के लिए टैप करके सिस्टम सेटिंग में चालू करें</string>
+    <string name="files_28bcd7">Download/小海兔AI नहीं मिला</string>
     <string name="files_536c9d">बाहरी स्टोरेज उपलब्ध नहीं, या फ़ोल्डर अभी बना नहीं / पढ़ा नहीं जा सकता</string>
     <string name="files_c360e9">क्रम</string>
     <string name="files_9ca853">फ़ोल्डर के %1$s आइटम भी हट जाएँगे।</string>
@@ -984,7 +984,7 @@
     <string name="imagegen_62227c">उपयोग होगा:\u0020</string>
     <string name="imagegen_28f942">(डाउनलोड नहीं हुआ)</string>
     <string name="imagegen_1563a6">चरण %1$s/%2$s</string>
-    <string name="imagegen_e8561b">गैलरी/Pictures/IRIDIS में सहेजा गया</string>
+    <string name="imagegen_e8561b">गैलरी/Pictures/小海兔AI में सहेजा गया</string>
     <string name="imagegen_6de920">सहेजना विफल</string>
     <string name="imagegen_719560">आकार अज्ञात</string>
     <string name="imagegen_c6c01f">“%1$s”</string>
@@ -1318,7 +1318,7 @@
     <string name="settings_a64c10">%1$s में, ऐप स्टोरेज में नहीं गिना जाता</string>
     <string name="settings_027203">मॉडल डाउनलोड फ़ोल्डर में ले जाएँ</string>
     <string name="settings_5b633a">मॉडल स्थानांतरित हो रहे हैं…</string>
-    <string name="settings_506943">अभी ऐप में सहेजे हैं, अनइंस्टॉल करने पर साथ में हट जाएँगे। Download/IRIDIS में रखने पर दोबारा इंस्टॉल करने से भी नहीं हटेंगे</string>
+    <string name="settings_506943">अभी ऐप में सहेजे हैं, अनइंस्टॉल करने पर साथ में हट जाएँगे। Download/小海兔AI में रखने पर दोबारा इंस्टॉल करने से भी नहीं हटेंगे</string>
     <string name="settings_f08a87">हर स्तर के थ्रेड, कोर और प्राथमिकता; डिफ़ॉल्ट इस चिप के अनुसार।</string>
     <string name="settings_6fc6f4">CPU बैकएंड: प्रोफ़ाइल इनफ़रेंस थ्रेड, कोर और प्राथमिकता तय करती है</string>
     <string name="settings_7588ab">\u0020(वर्तमान)</string>
@@ -1605,7 +1605,7 @@
     <string name="util_71f3e3">चैट इतिहास</string>
     <string name="util_f12faf">कैश और लॉग</string>
     <string name="util_0d98c7">अन्य</string>
-    <string name="util_45d2eb">अधूरे इम्पोर्ट और अन्य फ़ाइलें (Download/IRIDIS)</string>
+    <string name="util_45d2eb">अधूरे इम्पोर्ट और अन्य फ़ाइलें (Download/小海兔AI)</string>
     <string name="util_1a637f">हटाए गए मॉडलों का बचा कैश</string>
     <string name="util_237874">GGUF GPU कर्नेल कैश</string>
     <string name="util_e55c25">NPU रनटाइम लाइब्रेरी</string>

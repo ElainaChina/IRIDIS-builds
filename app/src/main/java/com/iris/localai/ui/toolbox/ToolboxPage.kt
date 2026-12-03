@@ -62,6 +62,7 @@ import com.iris.localai.ui.chat.ChatViewModel
 import com.iris.localai.ui.components.IrisButton
 import com.iris.localai.ui.components.IrisButtonStyle
 import com.iris.localai.ui.components.IrisCard
+import com.iris.localai.ui.components.Divider
 import com.iris.localai.ui.components.ScrollBody
 import com.iris.localai.ui.components.SectionTitle
 import com.iris.localai.ui.components.SettingsGroup
@@ -147,6 +148,31 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
         }
         SwitchRow(I18n.s(R.string.v31_fl_set_peek), st.floatPeek) { on -> chat.updateSettings { it.copy(floatPeek = on) } }
         SliderRow(I18n.s(R.string.v31_fl_set_size), st.floatSize.toFloat(), 40f..64f, "${st.floatSize} dp", steps = 5) { v -> chat.updateSettings { it.copy(floatSize = v.toInt()) } }
+        Divider()
+        // 3.2.4 悬浮球自定义（简约模式）：自选图片圆形裁剪 / 背景色 / 恢复默认
+        var cropUri by remember { mutableStateOf<Uri?>(null) }
+        var colorOpen by remember { mutableStateOf(false) }
+        val pickBubble = androidx.activity.compose.rememberLauncherForActivityResult(
+            androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
+        ) { uri -> cropUri = uri }
+        SettingsRow(I18n.s(R.string.v323_fl_icon), subtitle = I18n.s(R.string.v323_fl_icon_sub), icon = IrisIcons.Image, onClick = {
+            pickBubble.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+        })
+        Divider()
+        SettingsRow(I18n.s(R.string.v323_fl_color), subtitle = I18n.s(R.string.v323_fl_color_sub), icon = IrisIcons.Palette, onClick = { colorOpen = true })
+        Divider()
+        SettingsRow(I18n.s(R.string.v323_fl_reset), subtitle = I18n.s(R.string.v323_fl_reset_sub), onClick = {
+            chat.updateSettings { it.copy(floatIconPath = null, floatColor = null) }
+        })
+        cropUri?.let { uri ->
+            BubbleCropDialog(uri) { path ->
+                cropUri = null
+                if (path != null) chat.updateSettings { it.copy(floatIconPath = path) }
+            }
+        }
+        if (colorOpen) {
+            BubbleColorDialog(st.floatColor, onPick = { c -> chat.updateSettings { it.copy(floatColor = c) } }, onDismiss = { colorOpen = false })
+        }
     }
     SectionTitle(I18n.s(R.string.v31_fl_set_menu))
     SettingsGroup {

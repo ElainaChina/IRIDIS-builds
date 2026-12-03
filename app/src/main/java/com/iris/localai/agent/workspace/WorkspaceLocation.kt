@@ -11,7 +11,7 @@ enum class WorkspaceLocation(val label: String) {
      * Public `Download/IRIDIS/workspace` (2.1.1; the whole `Download/IRIDIS` in 2.1.0, `Download/IRISLocalAI`
      * before) — visible in the phone's file manager (default). The rest of Download/IRIDIS is app resources.
      */
-    DOWNLOADS("下载/IRIDIS/workspace"),
+    DOWNLOADS("下载/小海兔AI/workspace"),
     /** App-private `filesDir/workspace` (the 1.9.0 location). */
     PRIVATE("应用私有目录"),
     /** a real folder the user picked (needs 全部文件访问); models / 知识库 / voice stay in Download/IRIDIS. */
@@ -88,11 +88,13 @@ object CustomWorkspace {
  * and `filesDir/workspace`; tests pass temp folders.
  */
 object WorkspaceResolver {
-    const val FOLDER = "IRIDIS"
+    const val FOLDER = "小海兔AI"
+    /** 2.1.1 – 3.2.3 folder name; merged once by [LegacyWorkspace] (like [LEGACY_FOLDER] below). */
+    const val LEGACY_FOLDER_2 = "IRIDIS"
     /** 1.10.0 – 2.0.0 folder name (package com.iris.localai); moved once by [LegacyWorkspace]. */
     const val LEGACY_FOLDER = "IRISLocalAI"
     const val MOUNTED = "mounted" // Environment.MEDIA_MOUNTED
-    /** SAF document id of `Download/IRIDIS` on the primary volume. */
+    /** SAF document id of `Download/小海兔AI` on the primary volume. */
     const val TREE_DOC_ID = "primary:Download/$FOLDER"
     const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 
@@ -176,7 +178,13 @@ object LegacyWorkspace {
 
     const val HINT = "旧的「下载/${WorkspaceResolver.LEGACY_FOLDER}」文件夹还在，但新版无法直接读取。请用文件管理器把里面的文件移到「下载/${WorkspaceResolver.FOLDER}」。"
 
+    /** Hint when the previous root `Download/IRIDIS` could not be moved into the renamed one. */
+    const val RENAME_HINT = "旧的「下载/${WorkspaceResolver.LEGACY_FOLDER_2}」文件夹还在，但新版无法直接读取。请用文件管理器把里面的文件移到「下载/${WorkspaceResolver.FOLDER}」。"
+
     fun legacyRoot(downloadsDir: File): File = File(downloadsDir, WorkspaceResolver.LEGACY_FOLDER)
+
+    /** `Download/IRIDIS` — the resource root before the 3.2.4 rename to [WorkspaceResolver.FOLDER]. */
+    fun renamedRoot(downloadsDir: File): File = File(downloadsDir, WorkspaceResolver.LEGACY_FOLDER_2)
 
     /**
      * @param inDownloads the workspace in use is Download/IRIDIS

@@ -36,7 +36,7 @@ object JsonRpc {
     fun initializeParams(clientVersion: String): JsonObject = buildJsonObject {
         put("protocolVersion", PROTOCOL_VERSION)
         put("capabilities", JsonObject(emptyMap()))
-        put("clientInfo", buildJsonObject { put("name", "IRIDIS"); put("version", clientVersion) })
+        put("clientInfo", buildJsonObject { put("name", "小海兔AI"); put("version", clientVersion) })
     }
 
     data class Message(val id: Long?, val method: String?, val result: JsonElement?, val error: RpcError?) {

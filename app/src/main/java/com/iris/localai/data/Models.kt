@@ -440,6 +440,10 @@ data class AppSettings(
     val floatSize: Int = 48,
     /** Beta3 悬浮窗：菜单里显示哪些功能（[com.iris.localai.floating.FloatingLogic.Mode] 名）。 */
     val floatItems: Set<String> = setOf("TRANSLATE", "SCREEN", "ASK"),
+    /** Beta3.1 悬浮球自定义：自选图片（圆形裁剪后的 PNG）路径；null = 默认品牌图标。 */
+    val floatIconPath: String? = null,
+    /** Beta3.1 悬浮球自定义：背景色（ARGB）；null = 默认品牌渐变；0x00000000L = 无背景（透明图片直接显形）。 */
+    val floatColor: Long? = null,
     /** 自定义提示词：键 = [com.iris.localai.prompts.PromptKey.id]，值 = 用户改写的文本（空 = 用默认）。 */
     val promptOverrides: Map<String, String> = emptyMap(),
     /** 彩蛋：已发现的彩蛋 id。 */

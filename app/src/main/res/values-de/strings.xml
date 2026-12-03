@@ -95,7 +95,7 @@
     <string name="kb251_embed_not_downloaded">Nicht geladen</string>
     <string name="kb252_embed_qwen_q4">Semantische Wissenssuche, am besten für Chinesisch, Q4 spart Speicher</string>
     <string name="kb252_embed_gemma_q4">Semantische Wissenssuche, am kleinsten, Q4 spart Speicher</string>
-    <string name="ws233_loc_downloads">Download/IRIDIS</string>
+    <string name="ws233_loc_downloads">Download/小海兔AI</string>
     <string name="ws233_loc_private">App-intern</string>
     <string name="ws233_loc_custom">Eigener</string>
     <string name="ws233_custom_row">Eigener Ort…</string>
@@ -681,11 +681,11 @@
     <string name="agent_82e503">Werkzeuge &amp; Berechtigungen</string>
     <string name="agent_3c92e3">Der Agent hat nur auf diesen Arbeitsbereich Zugriff; vor Änderungen wird gesichert, die letzten 20 Schritte lassen sich rückgängig machen.</string>
     <string name="agent_c637d6">Speicherort des Arbeitsbereichs</string>
-    <string name="agent_6b1d8b">Standard ist „Download/IRIDIS/workspace“, sichtbar im Dateimanager; ein Wechsel verschiebt vorhandene Dateien nicht.</string>
+    <string name="agent_6b1d8b">Standard ist „Download/小海兔AI/workspace“, sichtbar im Dateimanager; ein Wechsel verschiebt vorhandene Dateien nicht.</string>
     <string name="agent_4365e4">Zugriff auf diesen Ordner gewähren (Alternative)</string>
-    <string name="agent_51ab4f">Gewähre einmal Zugriff auf Download/IRIDIS, damit der Agent deine Dateien in workspace lesen und schreiben kann; mit „Zugriff auf alle Dateien“ nicht nötig.</string>
+    <string name="agent_51ab4f">Gewähre einmal Zugriff auf Download/小海兔AI, damit der Agent deine Dateien in workspace lesen und schreiben kann; mit „Zugriff auf alle Dateien“ nicht nötig.</string>
     <string name="agent_107ee5">Freigegeben: Der Agent kann deine Dateien dort lesen und schreiben</string>
-    <string name="agent_4c8ee5">Bitte den Ordner Download/IRIDIS wählen (andere Ordner wirken nicht; der Agent nutzt nur workspace darin)</string>
+    <string name="agent_4c8ee5">Bitte den Ordner Download/小海兔AI wählen (andere Ordner wirken nicht; der Agent nutzt nur workspace darin)</string>
     <string name="agent_f89c73">Tatsächlicher Pfad: %1$s</string>
     <string name="agent_f0789e">Modus</string>
     <string name="agent_28a44c">Agent-Modus</string>
@@ -955,8 +955,8 @@
     <string name="files_9f2ce6">In anderer App öffnen</string>
     <string name="files_096449">Ansicht</string>
     <string name="files_8a8b89">System</string>
-    <string name="files_b1e01a">Aus · Nur von 小海兔AI erstellte Dateien sichtbar. Tippe, um es in den Systemeinstellungen zu aktivieren und Modelle und Dateien in Download/IRIDIS zu sehen</string>
-    <string name="files_28bcd7">Download/IRIDIS nicht gefunden</string>
+    <string name="files_b1e01a">Aus · Nur von 小海兔AI erstellte Dateien sichtbar. Tippe, um es in den Systemeinstellungen zu aktivieren und Modelle und Dateien in Download/小海兔AI zu sehen</string>
+    <string name="files_28bcd7">Download/小海兔AI nicht gefunden</string>
     <string name="files_536c9d">Externer Speicher nicht verfügbar oder Ordner noch nicht angelegt / nicht lesbar</string>
     <string name="files_c360e9">Sortieren</string>
     <string name="files_9ca853">Die %1$s Elemente im Ordner werden ebenfalls gelöscht.</string>
@@ -984,7 +984,7 @@
     <string name="imagegen_62227c">Wird verwendet:\u0020</string>
     <string name="imagegen_28f942">(Nicht heruntergeladen)</string>
     <string name="imagegen_1563a6">Schritt %1$s/%2$s</string>
-    <string name="imagegen_e8561b">In Galerie/Pictures/IRIDIS gespeichert</string>
+    <string name="imagegen_e8561b">In Galerie/Pictures/小海兔AI gespeichert</string>
     <string name="imagegen_6de920">Speichern fehlgeschlagen</string>
     <string name="imagegen_719560">Größe unbekannt</string>
     <string name="imagegen_c6c01f">„%1$s“</string>
@@ -1318,7 +1318,7 @@
     <string name="settings_a64c10">In %1$s, zählt nicht zum App-Speicher</string>
     <string name="settings_027203">Modelle in „Downloads“ verschieben</string>
     <string name="settings_5b633a">Modelle werden verschoben…</string>
-    <string name="settings_506943">Derzeit in der App gespeichert und wird bei Deinstallation gelöscht. In Download/IRIDIS gespeichert bleiben sie auch nach Neuinstallation</string>
+    <string name="settings_506943">Derzeit in der App gespeichert und wird bei Deinstallation gelöscht. In Download/小海兔AI gespeichert bleiben sie auch nach Neuinstallation</string>
     <string name="settings_f08a87">Threads, Kerne und Priorität je Stufe, voreingestellt für diesen Chip.</string>
     <string name="settings_6fc6f4">CPU-Backend: Das Profil bestimmt Inferenz-Threads, Kerne und Priorität</string>
     <string name="settings_7588ab">\u0020(aktuell)</string>
@@ -1605,7 +1605,7 @@
     <string name="util_71f3e3">Chatverlauf</string>
     <string name="util_f12faf">Cache und Logs</string>
     <string name="util_0d98c7">Sonstiges</string>
-    <string name="util_45d2eb">Unvollständige Importe und andere Dateien (Download/IRIDIS)</string>
+    <string name="util_45d2eb">Unvollständige Importe und andere Dateien (Download/小海兔AI)</string>
     <string name="util_1a637f">Cache gelöschter Modelle</string>
     <string name="util_237874">GGUF-GPU-Kernel-Cache</string>
     <string name="util_e55c25">NPU-Laufzeitbibliotheken</string>

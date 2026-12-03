@@ -95,7 +95,7 @@
     <string name="kb251_embed_not_downloaded">Not downloaded</string>
     <string name="kb252_embed_qwen_q4">Semantic knowledge search, best for Chinese, Q4 uses less memory</string>
     <string name="kb252_embed_gemma_q4">Semantic knowledge search, smallest, Q4 uses less memory</string>
-    <string name="ws233_loc_downloads">Download/IRIDIS</string>
+    <string name="ws233_loc_downloads">Download/小海兔AI</string>
     <string name="ws233_loc_private">App-private</string>
     <string name="ws233_loc_custom">Custom</string>
     <string name="ws233_custom_row">Custom location…</string>
@@ -681,11 +681,11 @@
     <string name="agent_82e503">Tools &amp; permissions</string>
     <string name="agent_3c92e3">The agent can only access this workspace; files are backed up before changes and the last 20 steps can be undone.</string>
     <string name="agent_c637d6">Workspace location</string>
-    <string name="agent_6b1d8b">Defaults to \"Download/IRIDIS/workspace\", visible in file managers; switching does not move existing files.</string>
+    <string name="agent_6b1d8b">Defaults to \"Download/小海兔AI/workspace\", visible in file managers; switching does not move existing files.</string>
     <string name="agent_4365e4">Grant access to this folder (alternative)</string>
-    <string name="agent_51ab4f">Grant Download/IRIDIS once so the agent can read and write files you put in workspace; not needed with \"All files access\".</string>
+    <string name="agent_51ab4f">Grant Download/小海兔AI once so the agent can read and write files you put in workspace; not needed with \"All files access\".</string>
     <string name="agent_107ee5">Granted: the agent can read and write files you put there</string>
-    <string name="agent_4c8ee5">Please choose the Download/IRIDIS folder (other folders won\'t work; the agent only accesses workspace inside it)</string>
+    <string name="agent_4c8ee5">Please choose the Download/小海兔AI folder (other folders won\'t work; the agent only accesses workspace inside it)</string>
     <string name="agent_f89c73">Actual path: %1$s</string>
     <string name="agent_f0789e">Mode</string>
     <string name="agent_28a44c">Agent mode</string>
@@ -955,8 +955,8 @@
     <string name="files_9f2ce6">Open in other app</string>
     <string name="files_096449">View</string>
     <string name="files_8a8b89">System</string>
-    <string name="files_b1e01a">Off · Only files 小海兔AI created are visible. Tap to enable in system settings to see models and files you put in Download/IRIDIS</string>
-    <string name="files_28bcd7">Download/IRIDIS not found</string>
+    <string name="files_b1e01a">Off · Only files 小海兔AI created are visible. Tap to enable in system settings to see models and files you put in Download/小海兔AI</string>
+    <string name="files_28bcd7">Download/小海兔AI not found</string>
     <string name="files_536c9d">External storage unavailable, or the folder isn\'t created yet / can\'t be read</string>
     <string name="files_c360e9">Sort</string>
     <string name="files_9ca853">The %1$s items in the folder will also be deleted.</string>
@@ -984,7 +984,7 @@
     <string name="imagegen_62227c">Will use:\u0020</string>
     <string name="imagegen_28f942">(Not downloaded)</string>
     <string name="imagegen_1563a6">Step %1$s/%2$s</string>
-    <string name="imagegen_e8561b">Saved to Gallery/Pictures/IRIDIS</string>
+    <string name="imagegen_e8561b">Saved to Gallery/Pictures/小海兔AI</string>
     <string name="imagegen_6de920">Save failed</string>
     <string name="imagegen_719560">Size TBD</string>
     <string name="imagegen_c6c01f">“%1$s”</string>
@@ -1318,7 +1318,7 @@
     <string name="settings_a64c10">In %1$s, not counted toward app storage</string>
     <string name="settings_027203">Move models to Downloads</string>
     <string name="settings_5b633a">Moving models…</string>
-    <string name="settings_506943">Currently stored in the app and deleted on uninstall. Store in Download/IRIDIS to keep them after reinstalling</string>
+    <string name="settings_506943">Currently stored in the app and deleted on uninstall. Store in Download/小海兔AI to keep them after reinstalling</string>
     <string name="settings_f08a87">Threads, cores and priority per profile, defaulted for this chip.</string>
     <string name="settings_6fc6f4">CPU backend: the profile sets inference threads, cores and priority</string>
     <string name="settings_7588ab">\u0020(current)</string>
@@ -1605,7 +1605,7 @@
     <string name="util_71f3e3">Chat history</string>
     <string name="util_f12faf">Cache and logs</string>
     <string name="util_0d98c7">Other</string>
-    <string name="util_45d2eb">Unfinished imports and other files (Download/IRIDIS)</string>
+    <string name="util_45d2eb">Unfinished imports and other files (Download/小海兔AI)</string>
     <string name="util_1a637f">Cache left by deleted models</string>
     <string name="util_237874">GGUF GPU kernel cache</string>
     <string name="util_e55c25">NPU runtime libraries</string>
@@ -2542,4 +2542,17 @@
     <string name="b323_n4">Tidier side menu: the Models button is gone (open it from Manage in the model menu at the top), and the other buttons are evenly spaced.</string>
     <string name="b323_n5">Fix: when scrolling About and other settings pages, text no longer shows around the back button and title at the top.</string>
     <string name="b323_n6">Removed three old voices that were for non-commercial use only (Xiaoya, Biaobei, ZipVoice); downloaded copies are cleaned up. Cloned voices are now spoken by ZONOS3.</string>
+    <!-- 3.2.4 floating bubble customization (simple mode) -->
+    <string name="v323_fl_icon">Bubble picture</string>
+    <string name="v323_fl_icon_sub">Use your own picture with a circular crop; transparency supported</string>
+    <string name="v323_fl_color">Background color</string>
+    <string name="v323_fl_color_sub">Default gradient, a solid color, or none</string>
+    <string name="v323_fl_reset">Restore default style</string>
+    <string name="v323_fl_reset_sub">Back to the brand icon and gradient background</string>
+    <string name="v323_crop_title">Crop bubble picture</string>
+    <string name="v323_crop_hint">Drag and pinch; the circle is what the bubble shows</string>
+    <string name="v323_crop_done">Done</string>
+    <string name="v323_cancel">Cancel</string>
+    <string name="v323_color_default">Default</string>
+    <string name="v323_color_none">None</string>
 </resources>

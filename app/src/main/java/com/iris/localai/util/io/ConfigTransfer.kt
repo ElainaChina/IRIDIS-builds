@@ -64,7 +64,7 @@ object ConfigTransfer {
         val root = buildJsonObject {
             put("format", FORMAT)
             put("schemaVersion", SCHEMA_VERSION)
-            put("app", "IRIDIS")
+            put("app", "小海兔AI")
             put("appVersion", appVersion)
             put("versionCode", versionCode)
             put("createdAt", now)

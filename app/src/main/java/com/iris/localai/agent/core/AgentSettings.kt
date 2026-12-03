@@ -17,6 +17,7 @@ import com.iris.localai.memory.MemorySettings
 import com.iris.localai.agent.tools.*
 import com.iris.localai.agent.web.*
 import com.iris.localai.agent.workspace.*
+import java.io.File
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -323,10 +324,12 @@ class AgentContainer(context: Context) {
         val c = ws.value.choice
         val downloads = runCatching { android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS) }.getOrNull()
         if (downloads == null) { legacyHintFlow.value = null; return null }
+        val allFiles = android.os.Build.VERSION.SDK_INT < 30 || runCatching { android.os.Environment.isExternalStorageManager() }.getOrDefault(false)
+        // 3.2.4 改名：先把 Download/IRIDIS（旧资源根）并入 Download/小海兔AI，再处理 1.x 的 IRISLocalAI。
+        migrateRenamedRoot(c, downloads, allFiles)?.let { return it }
         val old = LegacyWorkspace.legacyRoot(downloads)
         val oldExists = old.isDirectory
         val visible = if (oldExists) old.walkTopDown().count { it.isFile && it.canRead() } else 0
-        val allFiles = android.os.Build.VERSION.SDK_INT < 30 || runCatching { android.os.Environment.isExternalStorageManager() }.getOrDefault(false)
         // the old folder is copied into the resource root, then [migrateLayout] moves it into workspace/.
         // App-managed models/ and voice/ do not count as user files.
         val target = c.appRoot
@@ -347,6 +350,39 @@ class AgentContainer(context: Context) {
                 changed()
                 if (r.copied > 0) runCatching { migrateLayout(force = true) }
                 LegacyWorkspace.afterMigrate(r, left)
+            }
+        }
+        return result
+    }
+
+    /**
+     * 3.2.4：资源根从 `Download/IRIDIS` 改名为 `Download/小海兔AI`（[WorkspaceResolver.LEGACY_FOLDER_2]）。
+     * 与 [LegacyWorkspace] 同一套判定：有可读文件就做一次已验证复制（复制成功才删原件），否则提示手动移动；
+     * 空文件夹（且已授权）直接删除。仅在下载目录模式下执行；无待办时返回 null。
+     */
+    private fun migrateRenamedRoot(c: WorkspaceChoice, downloads: File, allFiles: Boolean): MigrationResult? {
+        val old = LegacyWorkspace.renamedRoot(downloads)
+        if (!old.isDirectory || c.location != WorkspaceLocation.DOWNLOADS) return null
+        val target = c.appRoot
+        val visible = old.walkTopDown().count { it.isFile && it.canRead() }
+        // 新根里通常只有刚创建的空 workspace/；除 models/、voice/ 外已有用户文件时不自动合并。
+        val newHasFiles = target.listFiles().orEmpty()
+            .filter { !StorageLayout.isInternal(it.name) && !it.name.equals(StorageLayout.MODELS, true) && !it.name.equals(StorageLayout.VOICE, true) }
+            .any { f -> f.walkTopDown().any { it.isFile && !StorageLayout.isInternal(it.name) } }
+        val action = LegacyWorkspace.decide(true, true, visible, allFiles, newHasFiles)
+        var result: MigrationResult? = null
+        legacyHintFlow.value = when (action) {
+            LegacyWorkspace.Action.NONE -> null
+            LegacyWorkspace.Action.HINT -> LegacyWorkspace.RENAME_HINT
+            LegacyWorkspace.Action.DELETE_OLD -> { runCatching { old.deleteRecursively() }; null }
+            LegacyWorkspace.Action.MIGRATE -> {
+                val r = WorkspaceMigration.migrate(old, target)
+                result = r
+                val left = old.walkTopDown().any { it.isFile }
+                if (r.ok && !left) runCatching { old.deleteRecursively() }
+                changed()
+                if (r.copied > 0) runCatching { migrateLayout(force = true) }
+                if (r.ok && !left) null else LegacyWorkspace.RENAME_HINT
             }
         }
         return result

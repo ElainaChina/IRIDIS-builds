@@ -95,7 +95,7 @@
     <string name="kb251_embed_not_downloaded">Sin descargar</string>
     <string name="kb252_embed_qwen_q4">Búsqueda semántica, mejor para chino, Q4 usa menos memoria</string>
     <string name="kb252_embed_gemma_q4">Búsqueda semántica, la más pequeña, Q4 usa menos memoria</string>
-    <string name="ws233_loc_downloads">Download/IRIDIS</string>
+    <string name="ws233_loc_downloads">Download/小海兔AI</string>
     <string name="ws233_loc_private">Privado de la app</string>
     <string name="ws233_loc_custom">Personalizado</string>
     <string name="ws233_custom_row">Ubicación personalizada…</string>
@@ -681,11 +681,11 @@
     <string name="agent_82e503">Herramientas y permisos</string>
     <string name="agent_3c92e3">El agente solo accede a este espacio de trabajo; antes de cambiar algo hace copia y puedes deshacer los últimos 20 pasos.</string>
     <string name="agent_c637d6">Ubicación del espacio de trabajo</string>
-    <string name="agent_6b1d8b">Por defecto «Download/IRIDIS/workspace», visible en el gestor de archivos; cambiarla no mueve los archivos existentes.</string>
+    <string name="agent_6b1d8b">Por defecto «Download/小海兔AI/workspace», visible en el gestor de archivos; cambiarla no mueve los archivos existentes.</string>
     <string name="agent_4365e4">Dar acceso a esta carpeta (alternativa)</string>
-    <string name="agent_51ab4f">Autoriza Download/IRIDIS una vez para que el agente lea y escriba los archivos que pongas en workspace; no hace falta con «Acceso a todos los archivos».</string>
+    <string name="agent_51ab4f">Autoriza Download/小海兔AI una vez para que el agente lea y escriba los archivos que pongas en workspace; no hace falta con «Acceso a todos los archivos».</string>
     <string name="agent_107ee5">Autorizado: el agente puede leer y escribir los archivos que pongas</string>
-    <string name="agent_4c8ee5">Elige la carpeta Download/IRIDIS (otras carpetas no sirven; el agente solo accede a workspace)</string>
+    <string name="agent_4c8ee5">Elige la carpeta Download/小海兔AI (otras carpetas no sirven; el agente solo accede a workspace)</string>
     <string name="agent_f89c73">Ruta real: %1$s</string>
     <string name="agent_f0789e">Modo</string>
     <string name="agent_28a44c">Modo agente</string>
@@ -984,7 +984,7 @@
     <string name="imagegen_62227c">Se usará:\u0020</string>
     <string name="imagegen_28f942">(No descargado)</string>
     <string name="imagegen_1563a6">Paso %1$s/%2$s</string>
-    <string name="imagegen_e8561b">Guardado en Galería/Pictures/IRIDIS</string>
+    <string name="imagegen_e8561b">Guardado en Galería/Pictures/小海兔AI</string>
     <string name="imagegen_6de920">Error al guardar</string>
     <string name="imagegen_719560">Tamaño por determinar</string>
     <string name="imagegen_c6c01f">«%1$s»</string>
@@ -1318,7 +1318,7 @@
     <string name="settings_a64c10">En %1$s, no cuenta en el almacenamiento de la app</string>
     <string name="settings_027203">Mover modelos a Descargas</string>
     <string name="settings_5b633a">Moviendo modelos…</string>
-    <string name="settings_506943">Ahora se guardan en la app y se borran al desinstalarla. En Download/IRIDIS se conservan aunque reinstales</string>
+    <string name="settings_506943">Ahora se guardan en la app y se borran al desinstalarla. En Download/小海兔AI se conservan aunque reinstales</string>
     <string name="settings_f08a87">Hilos, núcleos y prioridad por nivel, ajustados a este chip por defecto.</string>
     <string name="settings_6fc6f4">Backend CPU: el perfil define hilos de inferencia, núcleos y prioridad</string>
     <string name="settings_7588ab">\u0020(actual)</string>
@@ -1605,7 +1605,7 @@
     <string name="util_71f3e3">Historial de chat</string>
     <string name="util_f12faf">Caché y registros</string>
     <string name="util_0d98c7">Otros</string>
-    <string name="util_45d2eb">Importaciones incompletas y otros archivos (Download/IRIDIS)</string>
+    <string name="util_45d2eb">Importaciones incompletas y otros archivos (Download/小海兔AI)</string>
     <string name="util_1a637f">Caché de modelos eliminados</string>
     <string name="util_237874">Caché de kernels GPU de GGUF</string>
     <string name="util_e55c25">Bibliotecas de ejecución NPU</string>

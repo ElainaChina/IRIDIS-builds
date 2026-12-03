@@ -101,14 +101,14 @@ object ChatImageLoader {
         return agent.externalFiles()?.read(rel, MAX_BYTES.toLong())
     }
 
-    /** MediaStore Pictures/IRIDIS (no storage permission on Android 10+). True = saved. */
+    /** MediaStore Pictures/小海兔AI (no storage permission on Android 10+). True = saved. */
     fun saveToGallery(context: Context, bytes: ByteArray): Boolean = runCatching {
         val mime = ImageRefs.mimeOf(bytes) ?: "image/jpeg"
-        val name = "IRIDIS_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + "." + ImageRefs.extensionOf(mime)
+        val name = "小海兔AI_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + "." + ImageRefs.extensionOf(mime)
         val values = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, name)
             put(MediaStore.Images.Media.MIME_TYPE, mime)
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/IRIDIS")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/小海兔AI")
             put(MediaStore.Images.Media.IS_PENDING, 1)
         }
         val resolver = context.contentResolver

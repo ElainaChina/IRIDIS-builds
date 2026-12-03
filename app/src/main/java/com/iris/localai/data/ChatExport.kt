@@ -62,8 +62,8 @@ object ChatExport {
     /** File name: the title of a single conversation (safe characters), else IRIDIS-chats-<n>-<time>. */
     fun fileName(list: List<Conversation>, format: Format, now: Long, untitled: String, tz: TimeZone = TimeZone.getDefault()): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.ROOT).apply { timeZone = tz }.format(Date(now))
-        val base = if (list.size == 1) title(list[0], untitled).replace(Regex("[\\\\/:*?\"<>|\\n\\r\\t]"), "_").take(40).trim().ifEmpty { "IRIDIS-chat" } + "-" + stamp
-        else "IRIDIS-chats-${list.size}-$stamp"
+        val base = if (list.size == 1) title(list[0], untitled).replace(Regex("[\\\\/:*?\"<>|\\n\\r\\t]"), "_").take(40).trim().ifEmpty { "小海兔AI-chat" } + "-" + stamp
+        else "小海兔AI-chats-${list.size}-$stamp"
         return base + "." + format.ext
     }
 }

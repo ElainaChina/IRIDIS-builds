@@ -684,9 +684,9 @@
     <string name="agent_c637d6">工作区位置</string>
     <string name="agent_6b1d8b">默认在「下载/小海兔AI/workspace」，文件管理器可见；切换位置不会搬动已有文件。</string>
     <string name="agent_4365e4">授权访问这个文件夹（备选）</string>
-    <string name="agent_51ab4f">授权 Download/IRIDIS 一次，智能体才能读写你放进 workspace 的文件；已开「全部文件访问」时不需要。</string>
+    <string name="agent_51ab4f">授权 Download/小海兔AI 一次，智能体才能读写你放进 workspace 的文件；已开「全部文件访问」时不需要。</string>
     <string name="agent_107ee5">已授权：智能体可读写你放进去的文件</string>
-    <string name="agent_4c8ee5">请选择 Download/IRIDIS 这个文件夹（选其他文件夹不会生效；智能体只会访问其中的 workspace）</string>
+    <string name="agent_4c8ee5">请选择 Download/小海兔AI 这个文件夹（选其他文件夹不会生效；智能体只会访问其中的 workspace）</string>
     <string name="agent_f89c73">实际路径：%1$s</string>
     <string name="agent_f0789e">模式</string>
     <string name="agent_28a44c">智能体模式</string>
@@ -985,7 +985,7 @@
     <string name="imagegen_62227c">将使用：</string>
     <string name="imagegen_28f942">（未下载）</string>
     <string name="imagegen_1563a6">第 %1$s/%2$s 步</string>
-    <string name="imagegen_e8561b">已保存到 相册/Pictures/IRIDIS</string>
+    <string name="imagegen_e8561b">已保存到 相册/Pictures/小海兔AI</string>
     <string name="imagegen_6de920">保存失败</string>
     <string name="imagegen_719560">大小待定</string>
     <string name="imagegen_c6c01f">「%1$s」</string>
@@ -2543,4 +2543,17 @@
     <string name="b323_n4">侧边栏更整齐：去掉「模型」按钮（点顶部模型名里的「管理」进入），其余按钮排列更均匀。</string>
     <string name="b323_n5">修复：「关于」等设置页往下滑时，文字会从顶部返回键和标题旁边露出来。</string>
     <string name="b323_n6">移除三个只能非商用的旧语音（小雅、标贝、ZipVoice），已下载的会自动清理；克隆音色改由 ZONOS3 来读。</string>
+    <!-- 3.2.4 悬浮球自定义（简约模式） -->
+    <string name="v323_fl_icon">悬浮球图案</string>
+    <string name="v323_fl_icon_sub">上传图片做图案，支持透明背景，可圆形裁剪</string>
+    <string name="v323_fl_color">背景色</string>
+    <string name="v323_fl_color_sub">默认渐变、单色或无背景</string>
+    <string name="v323_fl_reset">恢复默认样式</string>
+    <string name="v323_fl_reset_sub">回到品牌图标与渐变背景</string>
+    <string name="v323_crop_title">裁剪悬浮球图案</string>
+    <string name="v323_crop_hint">拖动和双指缩放，圆框里就是悬浮球显示的部分</string>
+    <string name="v323_crop_done">完成</string>
+    <string name="v323_cancel">取消</string>
+    <string name="v323_color_default">默认</string>
+    <string name="v323_color_none">无</string>
 </resources>

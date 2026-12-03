@@ -67,7 +67,7 @@ data class FileEntry(
 data class Crumb(val label: String, val relPath: String)
 
 object FilesPaths {
-    const val ROOT_LABEL = "IRIDIS"
+    const val ROOT_LABEL = "小海兔AI"
 
     /** Root-relative segments of [rel]; null when it is absolute-looking after cleanup or uses `..`. */
     fun segments(rel: String): List<String>? {

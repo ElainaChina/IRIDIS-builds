@@ -95,7 +95,7 @@
     <string name="kb251_embed_not_downloaded">未ダウンロード</string>
     <string name="kb252_embed_qwen_q4">ナレッジの意味検索、中国語に強い、Q4 で省メモリ</string>
     <string name="kb252_embed_gemma_q4">ナレッジの意味検索、最小、Q4 で省メモリ</string>
-    <string name="ws233_loc_downloads">Download/IRIDIS</string>
+    <string name="ws233_loc_downloads">Download/小海兔AI</string>
     <string name="ws233_loc_private">アプリ専用</string>
     <string name="ws233_loc_custom">カスタム</string>
     <string name="ws233_custom_row">カスタムの場所…</string>
@@ -681,11 +681,11 @@
     <string name="agent_82e503">ツールと権限</string>
     <string name="agent_3c92e3">エージェントはこのワークスペースだけにアクセスできます。変更前に自動バックアップし、直近 20 ステップを元に戻せます。</string>
     <string name="agent_c637d6">ワークスペースの場所</string>
-    <string name="agent_6b1d8b">既定は「Download/IRIDIS/workspace」でファイル管理アプリから見えます。場所を変えても既存ファイルは移動しません。</string>
+    <string name="agent_6b1d8b">既定は「Download/小海兔AI/workspace」でファイル管理アプリから見えます。場所を変えても既存ファイルは移動しません。</string>
     <string name="agent_4365e4">このフォルダへのアクセスを許可（代替）</string>
-    <string name="agent_51ab4f">Download/IRIDIS を一度許可すると、workspace に置いたファイルをエージェントが読み書きできます。「すべてのファイルへのアクセス」がオンなら不要です。</string>
+    <string name="agent_51ab4f">Download/小海兔AI を一度許可すると、workspace に置いたファイルをエージェントが読み書きできます。「すべてのファイルへのアクセス」がオンなら不要です。</string>
     <string name="agent_107ee5">許可済み：置いたファイルをエージェントが読み書きできます</string>
-    <string name="agent_4c8ee5">Download/IRIDIS フォルダを選んでください（他のフォルダは無効。エージェントはその中の workspace だけにアクセスします）</string>
+    <string name="agent_4c8ee5">Download/小海兔AI フォルダを選んでください（他のフォルダは無効。エージェントはその中の workspace だけにアクセスします）</string>
     <string name="agent_f89c73">実際のパス：%1$s</string>
     <string name="agent_f0789e">モード</string>
     <string name="agent_28a44c">エージェント モード</string>
@@ -984,7 +984,7 @@
     <string name="imagegen_62227c">使用予定：</string>
     <string name="imagegen_28f942">（未ダウンロード）</string>
     <string name="imagegen_1563a6">ステップ %1$s/%2$s</string>
-    <string name="imagegen_e8561b">アルバム/Pictures/IRIDIS に保存しました</string>
+    <string name="imagegen_e8561b">アルバム/Pictures/小海兔AI に保存しました</string>
     <string name="imagegen_6de920">保存に失敗しました</string>
     <string name="imagegen_719560">サイズ未定</string>
     <string name="imagegen_c6c01f">「%1$s」</string>
@@ -1605,7 +1605,7 @@
     <string name="util_71f3e3">チャット履歴</string>
     <string name="util_f12faf">キャッシュとログ</string>
     <string name="util_0d98c7">その他</string>
-    <string name="util_45d2eb">未完了のインポートとその他のファイル（Download/IRIDIS）</string>
+    <string name="util_45d2eb">未完了のインポートとその他のファイル（Download/小海兔AI）</string>
     <string name="util_1a637f">削除済みモデルの残りキャッシュ</string>
     <string name="util_237874">GGUF GPU カーネルキャッシュ</string>
     <string name="util_e55c25">NPU ランタイムライブラリ</string>

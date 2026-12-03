@@ -48,7 +48,7 @@ object Backup {
     data class Manifest(
         val format: String = FORMAT,
         val formatVersion: Int = FORMAT_VERSION,
-        val app: String = "IRIDIS",
+        val app: String = "小海兔AI",
         val appVersion: String = "",
         val createdAt: Long = 0,
         val includesApiKey: Boolean = false,
