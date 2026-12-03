@@ -99,11 +99,13 @@ fun WelcomeScreen(onStart: () -> Unit) {
                 )
                 Spacer(Modifier.height(IrisDimens.space20))
                 // D9 wordmark: letters follow the theme ink, the three I's keep the brand gradient.
-                Box(Modifier.height(IrisDimens.space32).entrance(enter[1]), contentAlignment = Alignment.Center) {
+                // 0.0.2: 固定 24dp 高度裁掉 26sp 粗体中文的下半截；改为最小高度 + 显式行高，任何字体缩放下都不裁。
+                Box(Modifier.heightIn(min = 40.dp).entrance(enter[1]), contentAlignment = Alignment.Center) {
                     Text(
                         "小海兔AI",
                         style = IrisType.title.copy(
                             fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp),
+                            lineHeight = androidx.compose.ui.unit.TextUnit(34f, androidx.compose.ui.unit.TextUnitType.Sp),
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(
                                 if (c.isDark) androidx.compose.ui.graphics.Color(0xFF9BA6FF) else androidx.compose.ui.graphics.Color(0xFF5660F0),

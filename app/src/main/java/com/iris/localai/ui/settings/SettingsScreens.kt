@@ -60,6 +60,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -787,11 +788,13 @@ private fun AboutHeroCard() {
             0f to c.surface.copy(alpha = if (c.isDark) 0.04f else 0.10f), 0.6f to Color.Transparent, 1f to c.surface.copy(alpha = if (c.isDark) 0.18f else 0.16f),
         )))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.height(56.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
+            // 0.0.2: 固定 56dp + 继承的 26sp 行高裁掉 36sp 大字的上下沿；改为最小高度 + 显式行高。
+            Box(Modifier.heightIn(min = 56.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
                 Text(
                     "小海兔AI",
                     style = IrisType.title.copy(
                         fontSize = androidx.compose.ui.unit.TextUnit(36f, androidx.compose.ui.unit.TextUnitType.Sp),
+                        lineHeight = androidx.compose.ui.unit.TextUnit(44f, androidx.compose.ui.unit.TextUnitType.Sp),
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                         letterSpacing = androidx.compose.ui.unit.TextUnit(1.2f, androidx.compose.ui.unit.TextUnitType.Sp),
                         brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(
