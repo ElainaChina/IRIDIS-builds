@@ -106,8 +106,8 @@ fun WelcomeScreen(onStart: () -> Unit) {
                             fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp),
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(
-                                if (c.isDark) Color(0xFF9BA6FF) else Color(0xFF5660F0),
-                                if (c.isDark) Color(0xFF6FD6FA) else Color(0xFF12B7F5),
+                                if (c.isDark) androidx.compose.ui.graphics.Color(0xFF9BA6FF) else androidx.compose.ui.graphics.Color(0xFF5660F0),
+                                if (c.isDark) androidx.compose.ui.graphics.Color(0xFF6FD6FA) else androidx.compose.ui.graphics.Color(0xFF12B7F5),
                             )),
                         ),
                     )
