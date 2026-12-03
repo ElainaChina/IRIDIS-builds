@@ -12,13 +12,22 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Install SDK components
-        # 与 android.yml 一致：third_party/mnn/libMNN.a 用 NDK r30 构建，App 也必须用 r30 链接
+        # 预编译原生库模式（-Piris.prebuiltNative）跳过 CMake，无需 NDK
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          NDKV=$("$SDKM" --list 2>/dev/null | grep -o 'ndk;30\.[0-9.]*' | sort -V | tail -1)
-          echo "using $NDKV"; test -n "$NDKV"
-          yes | "$SDKM" "platforms;android-36" "build-tools;35.0.0" "$NDKV" > /dev/null
-          echo "ndk.path=$ANDROID_HOME/ndk/${NDKV#ndk;}" >> local.properties
+          yes | "$SDKM" "platforms;android-36" "build-tools;35.0.0" > /dev/null
+      - name: Fetch prebuilt native libs (ci/native-out)
+        # 完整预编译库集（与官方 v3.2.3 APK 对齐）：libiris_llama(OpenCL+Vulkan)、bergamot、
+        # upscale、edge0、mnn、imagegen + Hexagon HTP 运行库（prebuilt-assets/htp → full 版 assets）
+        env:
+          GH_REPO_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 -b ci/native-out \
+            "https://x-access-token:${GH_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/native-out"
+          mkdir -p prebuilt-native prebuilt-assets
+          cp -R "$RUNNER_TEMP/native-out/prebuilt-native/arm64-v8a" prebuilt-native/
+          cp -R "$RUNNER_TEMP/native-out/prebuilt-assets/htp" prebuilt-assets/
+          ls -la prebuilt-native/arm64-v8a prebuilt-assets/htp
       - name: Restore signing key (from Secrets, never committed)
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
@@ -36,7 +45,7 @@ jobs:
             echo "keyPassword=$SIGNING_KEY_PASSWORD"
           } > keystore.properties
       - run: sh scripts/fetch-deps.sh
-      - run: ./gradlew --no-daemon assembleFullRelease
+      - run: ./gradlew --no-daemon -Piris.prebuiltNative=prebuilt-native assembleFullRelease
       - name: Create release and upload signed APK
         env:
           GH_TOKEN: ${{ github.token }}
