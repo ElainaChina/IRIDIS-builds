@@ -1,0 +1,50 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Install SDK components
+        # 与 android.yml 一致：third_party/mnn/libMNN.a 用 NDK r30 构建，App 也必须用 r30 链接
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          NDKV=$("$SDKM" --list 2>/dev/null | grep -o 'ndk;30\.[0-9.]*' | sort -V | tail -1)
+          echo "using $NDKV"; test -n "$NDKV"
+          yes | "$SDKM" "platforms;android-36" "build-tools;35.0.0" "$NDKV" > /dev/null
+          echo "ndk.path=$ANDROID_HOME/ndk/${NDKV#ndk;}" >> local.properties
+      - name: Restore signing key (from Secrets, never committed)
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          test -n "$SIGNING_KEYSTORE_BASE64"
+          mkdir -p keystore
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > keystore/release.jks
+          {
+            echo "storeFile=keystore/release.jks"
+            echo "storePassword=$SIGNING_STORE_PASSWORD"
+            echo "keyAlias=$SIGNING_KEY_ALIAS"
+            echo "keyPassword=$SIGNING_KEY_PASSWORD"
+          } > keystore.properties
+      - run: sh scripts/fetch-deps.sh
+      - run: ./gradlew --no-daemon assembleFullRelease
+      - name: Create release and upload signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ls -la app/build/outputs/apk/full/release/
+          APK=$(ls app/build/outputs/apk/full/release/*.apk | head -1)
+          cp "$APK" "IRIDIS-${TAG}.apk"
+          gh release create "$TAG" "IRIDIS-${TAG}.apk" \
+            --title "$TAG" \
+            --notes "自动构建的 full release APK（独立签名，与官方版签名不同）"
