@@ -12,7 +12,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.horizontalScroll
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -149,12 +151,21 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
         SwitchRow(I18n.s(R.string.v31_fl_set_peek), st.floatPeek) { on -> chat.updateSettings { it.copy(floatPeek = on) } }
         SliderRow(I18n.s(R.string.v31_fl_set_size), st.floatSize.toFloat(), 40f..64f, "${st.floatSize} dp", steps = 5) { v -> chat.updateSettings { it.copy(floatSize = v.toInt()) } }
         Divider()
-        // 3.2.4 悬浮球自定义（简约模式）：自选图片圆形裁剪 / 背景色 / 恢复默认
-        var cropUri by remember { mutableStateOf<Uri?>(null) }
+        // 3.2.4 悬浮球自定义（简约模式）：自选图片圆形裁剪 / 背景色 / 恢复默认。
+        // 选完图立即在回调里解码（ImageDecoder：自动 EXIF 旋转、兼容 HEIC、软件位图保留透明通道），
+        // 失败弹 Toast 明确告知，成功才弹裁剪框——不再有"选完没反应"的静默路径。
+        val scope = rememberCoroutineScope()
+        var cropBmp by remember { mutableStateOf<Bitmap?>(null) }
         var colorOpen by remember { mutableStateOf(false) }
         val pickBubble = androidx.activity.compose.rememberLauncherForActivityResult(
             androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
-        ) { uri -> cropUri = uri }
+        ) { uri ->
+            if (uri != null) scope.launch {
+                val bmp = decodeBubbleSource(ctx, uri)
+                if (bmp == null) Toast.makeText(ctx, I18n.s(R.string.v323_icon_fail), Toast.LENGTH_SHORT).show()
+                else cropBmp = bmp
+            }
+        }
         SettingsRow(I18n.s(R.string.v323_fl_icon), subtitle = I18n.s(R.string.v323_fl_icon_sub), icon = IrisIcons.Image, onClick = {
             pickBubble.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
         })
@@ -164,9 +175,9 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
         SettingsRow(I18n.s(R.string.v323_fl_reset), subtitle = I18n.s(R.string.v323_fl_reset_sub), onClick = {
             chat.updateSettings { it.copy(floatIconPath = null, floatColor = null) }
         })
-        cropUri?.let { uri ->
-            BubbleCropDialog(uri) { path ->
-                cropUri = null
+        cropBmp?.let { bmp ->
+            BubbleCropDialog(bmp) { path ->
+                cropBmp = null
                 if (path != null) chat.updateSettings { it.copy(floatIconPath = path) }
             }
         }

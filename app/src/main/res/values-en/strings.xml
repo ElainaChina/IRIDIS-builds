@@ -2553,6 +2553,7 @@
     <string name="v323_crop_hint">Drag and pinch; the circle is what the bubble shows</string>
     <string name="v323_crop_done">Done</string>
     <string name="v323_cancel">Cancel</string>
+    <string name="v323_icon_fail">Couldn\'t load that picture — try another one</string>
     <string name="v323_color_default">Default</string>
     <string name="v323_color_none">None</string>
 </resources>

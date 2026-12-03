@@ -2,7 +2,7 @@ package com.iris.localai.ui.toolbox
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.graphics.RectF
 import android.net.Uri
 import androidx.compose.foundation.Canvas
@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -74,23 +73,18 @@ private val BUBBLE_COLORS = listOf(
     0xFF9B6DE8L, 0xFF74A4F4L,
 )
 
-/** 悬浮球图案圆形裁剪。完成返回落盘路径（null = 取消或失败）。 */
+/** 悬浮球图案圆形裁剪。完成返回落盘路径（null = 取消）。[src] 已在页面侧解码完成（含透明通道）。 */
 @Composable
-fun BubbleCropDialog(uri: Uri, onDone: (String?) -> Unit) {
+fun BubbleCropDialog(src: Bitmap, onDone: (String?) -> Unit) {
     val ctx = LocalContext.current
     val density = LocalDensity.current
-    var src by remember { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(uri) {
-        val b = withContext(Dispatchers.IO) { decodePicked(ctx, uri) }
-        if (b == null) onDone(null) else src = b
-    }
-    val bitmap = src?.asImageBitmap() ?: return
+    val bitmap = src.asImageBitmap()
 
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     val boxDp = 280.dp
     val dPx = with(density) { boxDp.toPx() }
-    val base = remember(src) { max(dPx / src!!.width, dPx / src!!.height) }
+    val base = max(dPx / src.width, dPx / src.height)
 
     Dialog(onDismissRequest = { onDone(null) }) {
         Surface(
@@ -161,7 +155,7 @@ fun BubbleCropDialog(uri: Uri, onDone: (String?) -> Unit) {
                         I18n.s(R.string.v323_crop_done),
                         modifier = Modifier.weight(1f),
                         onClick = {
-                            onDone(exportCircleCrop(ctx, src!!, dPx, base, scale, offset))
+                            onDone(exportCircleCrop(ctx, src, dPx, base, scale, offset))
                         },
                     )
                 }
@@ -230,16 +224,22 @@ private fun ColorSwatch(label: String?, value: Long?, selected: Boolean, modifie
     }
 }
 
-/** 系统相册图 → 降采样解码（≤2048px），失败返回 null。 */
-private fun decodePicked(ctx: Context, uri: Uri): Bitmap? = runCatching {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
-    var sample = 1
-    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 2048) sample *= 2
-    ctx.contentResolver.openInputStream(uri)?.use {
-        BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
-    }
-}.getOrNull()
+/**
+ * 系统相册图 → 解码为软件位图（ImageDecoder 自动应用 EXIF 旋转，兼容 HEIC 等；限制到 ≤2048px
+ * 避免 OOM；ALLOCATOR_SOFTWARE 保证后续可用 Bitmap.createBitmap 做像素裁剪）。失败返回 null。
+ */
+suspend fun decodeBubbleSource(ctx: Context, uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
+    runCatching {
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.contentResolver, uri)) { dec, info, _ ->
+            val m = maxOf(info.size.width, info.size.height)
+            if (m > 2048) {
+                val k = 2048f / m
+                dec.setTargetSize((info.size.width * k).roundToInt().coerceAtLeast(1), (info.size.height * k).roundToInt().coerceAtLeast(1))
+            }
+            dec.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        }
+    }.getOrNull()
+}
 
 /**
  * 把当前圆框区域导出为 256px 圆形透明 PNG。与 Canvas 同一套映射：

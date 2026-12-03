@@ -2553,6 +2553,7 @@
     <string name="v323_crop_hint">拖動和雙指縮放，圓框裡就是懸浮球顯示的部分</string>
     <string name="v323_crop_done">完成</string>
     <string name="v323_cancel">取消</string>
+    <string name="v323_icon_fail">圖片載入失敗，請換一張圖片試試</string>
     <string name="v323_color_default">預設</string>
     <string name="v323_color_none">無</string>
 </resources>
