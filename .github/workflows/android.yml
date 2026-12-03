@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 17 }
       - name: Install SDK components
         # third_party/mnn/libMNN.a (ci/mnn-out) is built by mnn.yml with NDK r30; linking it with r27c fails
