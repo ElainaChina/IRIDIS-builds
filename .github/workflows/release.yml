@@ -44,7 +44,7 @@ jobs:
         run: |
           ls -la app/build/outputs/apk/full/release/
           APK=$(ls app/build/outputs/apk/full/release/*.apk | head -1)
-          cp "$APK" "IRIDIS-${TAG}.apk"
-          gh release create "$TAG" "IRIDIS-${TAG}.apk" \
+          cp "$APK" "XiaoHaiTuAI-${TAG}.apk"
+          gh release create "$TAG" "XiaoHaiTuAI-${TAG}.apk" \
             --title "$TAG" \
             --notes "自动构建的 full release APK（独立签名，与官方版签名不同）"
