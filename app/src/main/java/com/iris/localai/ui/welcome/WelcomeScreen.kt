@@ -100,7 +100,17 @@ fun WelcomeScreen(onStart: () -> Unit) {
                 Spacer(Modifier.height(IrisDimens.space20))
                 // D9 wordmark: letters follow the theme ink, the three I's keep the brand gradient.
                 Box(Modifier.height(IrisDimens.space32).entrance(enter[1]), contentAlignment = Alignment.Center) {
-                    Text("小海兔AI", style = IrisType.title, color = c.text)
+                    Text(
+                        "小海兔AI",
+                        style = IrisType.title.copy(
+                            fontSize = androidx.compose.ui.unit.TextUnit(26f, androidx.compose.ui.unit.TextUnitType.Sp),
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(
+                                if (c.isDark) Color(0xFF9BA6FF) else Color(0xFF5660F0),
+                                if (c.isDark) Color(0xFF6FD6FA) else Color(0xFF12B7F5),
+                            )),
+                        ),
+                    )
                 }
                 Spacer(Modifier.height(IrisDimens.space12))
                 Text(

@@ -787,8 +787,19 @@ private fun AboutHeroCard() {
             0f to c.surface.copy(alpha = if (c.isDark) 0.04f else 0.10f), 0.6f to Color.Transparent, 1f to c.surface.copy(alpha = if (c.isDark) 0.18f else 0.16f),
         )))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.height(36.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
-                Text("小海兔AI", style = IrisType.title.copy(fontSize = androidx.compose.ui.unit.TextUnit(30f, androidx.compose.ui.unit.TextUnitType.Sp)), color = c.text)
+            Box(Modifier.height(56.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
+                Text(
+                    "小海兔AI",
+                    style = IrisType.title.copy(
+                        fontSize = androidx.compose.ui.unit.TextUnit(36f, androidx.compose.ui.unit.TextUnitType.Sp),
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        letterSpacing = androidx.compose.ui.unit.TextUnit(1.2f, androidx.compose.ui.unit.TextUnitType.Sp),
+                        brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(
+                            if (c.isDark) Color(0xFF9BA6FF) else Color(0xFF5660F0),
+                            if (c.isDark) Color(0xFF6FD6FA) else Color(0xFF12B7F5),
+                        )),
+                    ),
+                )
             }
             Spacer(Modifier.height(IrisDimens.space12))
             if (egg) Text(I18n.s(R.string.v30_egg_about), style = IrisType.secondary, color = c.textSecondary)

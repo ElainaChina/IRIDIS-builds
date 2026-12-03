@@ -42,6 +42,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists (published from a local build); skipping"
+            exit 0
+          fi
           ls -la app/build/outputs/apk/full/release/
           APK=$(ls app/build/outputs/apk/full/release/*.apk | head -1)
           cp "$APK" "XiaoHaiTuAI-${TAG}.apk"
