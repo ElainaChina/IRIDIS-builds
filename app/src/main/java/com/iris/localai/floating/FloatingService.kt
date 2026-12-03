@@ -348,7 +348,7 @@ class FloatingService : Service() {
             var lookKey = ""
             container.settings.settings.collect { st ->
                 val px = dp(st.floatSize.coerceIn(36, 72).toFloat())
-                val b = bubble ?: return@collect
+                val b = bubble as? ImageView ?: return@collect
                 val key = "${st.floatSize}|${st.floatIconPath}|${st.floatColor}"
                 if (key == lookKey) return@collect
                 lookKey = key

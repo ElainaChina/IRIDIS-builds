@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -154,7 +155,7 @@ fun BubbleCropDialog(uri: Uri, onDone: (String?) -> Unit) {
                         I18n.s(R.string.v323_cancel),
                         { onDone(null) },
                         modifier = Modifier.weight(1f),
-                        style = IrisButtonStyle.Secondary,
+                        style = IrisButtonStyle.Tonal,
                     )
                     IrisButton(
                         I18n.s(R.string.v323_crop_done),
