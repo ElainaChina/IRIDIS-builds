@@ -2,11 +2,11 @@
 <!-- 2.3.1 多语言界面: generated from /workspace/work/i18n (gen.py); keys are area_md5(简中)[:6] -->
 <resources>
     <string name="api_channel_name">ローカル API サービス</string>
-    <string name="api_notification_title">IRIDIS API サービス実行中</string>
+    <string name="api_notification_title">小海兔AI API サービス実行中</string>
     <string name="api_notification_text">OpenAI 互換 API · ポート %1$d</string>
     <string name="api_stop">停止</string>
-    <string name="gui_a11y_label">IRIDIS GUI</string>
-    <string name="gui_a11y_desc">タスク開始時に IRIDIS の GUI エージェントが画面（スクリーンショットと UI 要素）を見て、代わりにタップ・スワイプ・入力します。動作はタスク実行中のみで、フローティングバーでいつでも停止できます。支払い・送信・削除などは事前に確認します。画面は端末内のモデルだけで処理され、アップロードされません。フローティングボタンの画面読み取りと画面翻訳も、画面の文字を読むためにこれを使います。</string>
+    <string name="gui_a11y_label">小海兔AI GUI</string>
+    <string name="gui_a11y_desc">タスク開始時に 小海兔AI の GUI エージェントが画面（スクリーンショットと UI 要素）を見て、代わりにタップ・スワイプ・入力します。動作はタスク実行中のみで、フローティングバーでいつでも停止できます。支払い・送信・削除などは事前に確認します。画面は端末内のモデルだけで処理され、アップロードされません。フローティングボタンの画面読み取りと画面翻訳も、画面の文字を読むためにこれを使います。</string>
     <string name="lang_system">システムに従う</string>
     <string name="lang_code">ja</string>
     <string name="kb232_meter">ナレッジ %1$s tok</string>
@@ -105,7 +105,7 @@
     <string name="ws233_p_outside">フォルダが本体ストレージや SD カード上にありません</string>
     <string name="ws233_p_root">ストレージのルートは使えません。サブフォルダを選んでください</string>
     <string name="ws233_p_android">Android システムフォルダは使えません</string>
-    <string name="ws233_p_reserved">IRIDIS のモデルやナレッジなどのリソースフォルダです</string>
+    <string name="ws233_p_reserved">小海兔AI のモデルやナレッジなどのリソースフォルダです</string>
     <string name="ws233_p_write">フォルダが存在しないか書き込めません</string>
     <string name="ws233_fallback">。エージェントのワークスペースは一時的に既定の場所を使います</string>
     <string name="ws233_pick_title">ワークスペースのフォルダを選択</string>
@@ -121,7 +121,7 @@
     <string name="mm235_badge">ビジョン</string>
     <string name="mm235_later">後で</string>
     <string name="mm235_offer">%1$s をインポートしました。ビジョンモデルなら対応する mmproj ファイルを接続できます。</string>
-    <string name="ui_271348">前回 IRIDIS が予期せず終了しました</string>
+    <string name="ui_271348">前回 小海兔AI が予期せず終了しました</string>
     <string name="ui_79d3ab">コピー</string>
     <string name="ui_b15d91">閉じる</string>
     <string name="ui_406ea7">以下の情報をコピーして開発者に送ると、原因を早く特定できます。</string>
@@ -164,8 +164,8 @@
     <string name="chat_035516">モデルと読み込み</string>
     <string name="chat_859362">チャット</string>
     <string name="chat_72fbb9">エージェント</string>
-    <string name="chat_6f6822">IRIDIS にメッセージを送信</string>
-    <string name="chat_db0873">IRIDIS エージェントに任せる（ツールを使えます）</string>
+    <string name="chat_6f6822">小海兔AI にメッセージを送信</string>
+    <string name="chat_db0873">小海兔AI エージェントに任せる（ツールを使えます）</string>
     <string name="chat_21d68b">思考</string>
     <string name="chat_e3d835">このモデルは思考に対応していません。対応モデルに切り替えると使えます</string>
     <string name="chat_c8bcad">聞いています。離すと終了、上にスライドで取り消し</string>
@@ -428,7 +428,7 @@
     <string name="settings_5b7998">ストレージ</string>
     <string name="settings_12ecbe">すべての会話を削除</string>
     <string name="settings_78944f">情報とデバッグ</string>
-    <string name="settings_699379">IRIDIS について</string>
+    <string name="settings_699379">小海兔AI について</string>
     <string name="settings_e45c28">前回のクラッシュログを書き出す</string>
     <string name="settings_0b6cea">収集中…</string>
     <string name="settings_dec892">：</string>
@@ -540,7 +540,7 @@
     <string name="settings_2a0f92">現在のモデルでプリフィルと生成速度を測定。CPU では 4〜8 スレッドを比較、約 1 分</string>
     <string name="settings_81d9f5">情報</string>
     <string name="settings_50322d">本アプリのライセンス · Apache-2.0</string>
-    <string name="settings_521717">IRIDIS のソースコードは Apache License 2.0 で公開されています</string>
+    <string name="settings_521717">小海兔AI のソースコードは Apache License 2.0 で公開されています</string>
     <string name="settings_4236d8">ライセンス全文</string>
     <string name="settings_48b9fe">各サードパーティコンポーネントのライセンス原文を表示</string>
     <string name="settings_843d86">オープンソースコンポーネント</string>
@@ -640,7 +640,7 @@
     <string name="agent_71a0cc">応答なし</string>
     <string name="imagegen_fd6e80">正常</string>
     <string name="imagegen_acd5cb">失敗</string>
-    <string name="files_a0b599">パスが IRIDIS の外にあります</string>
+    <string name="files_a0b599">パスが 小海兔AI の外にあります</string>
     <string name="agent_7ad823">ウェブ検索</string>
     <string name="agent_a31d9b">SearXNG のアドレス（例：https://searx.example.org）</string>
     <string name="agent_add6ac">「Google/Bing（ブラウザ）」は内蔵ブラウザで検索します。ロボット確認が出たらブラウザ画面で一度完了してください。他のサービスには検索語だけが送られます。自前の SearXNG には公開アドレスが必要です。</string>
@@ -656,7 +656,7 @@
     <string name="agent_9344b8">バックアップを書き出す</string>
     <string name="agent_3febe2">会話・記憶・スキル・モデル設定・各種設定（モデルと音声パックは含まない）</string>
     <string name="agent_90c045">バックアップを読み込む</string>
-    <string name="agent_9023e9">現在の会話と設定を置き換え、完了後に IRIDIS が再起動します</string>
+    <string name="agent_9023e9">現在の会話と設定を置き換え、完了後に 小海兔AI が再起動します</string>
     <string name="agent_609e15">ログを書き出す</string>
     <string name="agent_ad19c0">今回の実行ログ。問題を報告するときに添付してください</string>
     <string name="agent_b08bb8">保存場所を選択</string>
@@ -669,7 +669,7 @@
     <string name="agent_5afd82">読み込みに失敗：%1$s</string>
     <string name="agent_c2a42c">バージョン：%1$s\n日付：%2$s\nファイル数：%3$s</string>
     <string name="agent_05df6c">\nAPI キーを含む</string>
-    <string name="agent_f7cd9b">\n\n現在の会話・記憶・設定はバックアップの内容に置き換えられ、読み込み完了後に IRIDIS が再起動します。</string>
+    <string name="agent_f7cd9b">\n\n現在の会話・記憶・設定はバックアップの内容に置き換えられ、読み込み完了後に 小海兔AI が再起動します。</string>
     <string name="agent_c48c91">カスタムスキルは %1$s/&lt;名前&gt;/SKILL.md に置きます</string>
     <string name="agent_0062b5">（アプリ専用フォルダ モードではアプリ内部）。エージェントは「スキル」ツールで読むだけで、変更はできません。</string>
     <string name="agent_82dbde">複数ステップの作業は先に手順を示し、確認後に実行</string>
@@ -753,9 +753,9 @@
     <string name="agent_b2740e">GUI エージェント（試験運用）</string>
     <string name="agent_0413be">オン · 画面を見て、代わりにタップ・スワイプ・入力できます</string>
     <string name="agent_96cd4a">システム設定で有効化済み、接続中…</string>
-    <string name="agent_2696c0">オフ · タップして システム設定 › ユーザー補助 › ダウンロードしたアプリ › IRIDIS GUI を有効に</string>
+    <string name="agent_2696c0">オフ · タップして システム設定 › ユーザー補助 › ダウンロードしたアプリ › 小海兔AI GUI を有効に</string>
     <string name="agent_fd59e1">「制限付き設定」と表示されたら：ここをタップしてアプリ情報を開き、右上の ⋮ › 制限付き設定を許可 を選んでから、戻って有効にしてください</string>
-    <string name="agent_76907b">履歴からアプリを消すとシステムがユーザー補助をオフにします：最近のタスクで IRIDIS をロックし、バッテリーを制限なしに。</string>
+    <string name="agent_76907b">履歴からアプリを消すとシステムがユーザー補助をオフにします：最近のタスクで 小海兔AI をロックし、バッテリーを制限なしに。</string>
     <string name="agent_b1aa64">画面を見る → 考える → 操作する。画像を理解できるローカル モデル（Qwen3-VL、MAI-UI、AutoGLM-Phone など）が必要です。上部のフローティングバーでいつでも停止でき、支払い・送信・削除の前に確認します。</string>
     <string name="agent_6279dc">ユーザー補助サービス</string>
     <string name="agent_281ed1">制限付き設定を許可</string>
@@ -774,7 +774,7 @@
     <string name="agent_5e213d">オンにする</string>
     <string name="agent_0415c4">制限付き設定</string>
     <string name="agent_946fdd">画像対応モデルが必要</string>
-    <string name="agent_ca727f">端末の操作には「IRIDIS GUI」ユーザー補助サービスが必要です。\n「オンにする」をタップ：システム設定 › ユーザー補助 › ダウンロードしたアプリ › IRIDIS GUI › オン。\n「制限付き設定」と出たら「制限付き設定」をタップしてアプリ情報を開き、右上の ⋮ › 制限付き設定を許可 を選んでから戻ってオンにしてください。オンにしたらチャットでもう一度伝えてください。\n</string>
+    <string name="agent_ca727f">端末の操作には「小海兔AI GUI」ユーザー補助サービスが必要です。\n「オンにする」をタップ：システム設定 › ユーザー補助 › ダウンロードしたアプリ › 小海兔AI GUI › オン。\n「制限付き設定」と出たら「制限付き設定」をタップしてアプリ情報を開き、右上の ⋮ › 制限付き設定を許可 を選んでから戻ってオンにしてください。オンにしたらチャットでもう一度伝えてください。\n</string>
     <string name="agent_88f86e">端末の操作には画面を読める画像対応モデルが必要です。画像対応モデル（Qwen3-VL MNN など）を読み込んでから、もう一度伝えてください。</string>
     <string name="agent_7e4333">ナレッジベース</string>
     <string name="agent_bc270f">ナレッジベースを参照</string>
@@ -879,7 +879,7 @@
     <string name="agent_678b16">プラン %1$s/%2$s</string>
     <string name="agent_ed1da1">プランを消去</string>
     <string name="agent_edb1e1">エージェントが使う内蔵ブラウザ。ここで確認や手動ログインができます</string>
-    <string name="agent_fc83b5">エージェントはこのブラウザを使い、ログイン情報は IRIDIS 内にのみ保存されます。ログインが必要なサイトは先にここでログインしてください。</string>
+    <string name="agent_fc83b5">エージェントはこのブラウザを使い、ログイン情報は 小海兔AI 内にのみ保存されます。ログインが必要なサイトは先にここでログインしてください。</string>
     <string name="agent_5094c1">戻る</string>
     <string name="agent_efd030">URLを入力または検索</string>
     <string name="chat_d9eb6f">「</string>
@@ -955,8 +955,8 @@
     <string name="files_9f2ce6">他のアプリで開く</string>
     <string name="files_096449">表示</string>
     <string name="files_8a8b89">システム</string>
-    <string name="files_b1e01a">オフ · IRIDIS が作成したファイルのみ表示されます。タップしてシステム設定で有効にすると、ダウンロード/IRIDIS に置いたモデルやファイルも表示されます</string>
-    <string name="files_28bcd7">ダウンロード/IRIDIS が見つかりません</string>
+    <string name="files_b1e01a">オフ · 小海兔AI が作成したファイルのみ表示されます。タップしてシステム設定で有効にすると、ダウンロード/小海兔AI に置いたモデルやファイルも表示されます</string>
+    <string name="files_28bcd7">ダウンロード/小海兔AI が見つかりません</string>
     <string name="files_536c9d">外部ストレージが使えないか、フォルダが未作成または読み込めません</string>
     <string name="files_c360e9">並べ替え</string>
     <string name="files_9ca853">フォルダ内の %1$s 項目も削除されます。</string>
@@ -1191,7 +1191,7 @@
     <string name="settings_99db9d">先にモデルを読み込んでください</string>
     <string name="settings_7a658c">利用できるシステムTTSエンジンがありません</string>
     <string name="settings_87feec">先に読み上げモデルをダウンロードして選択してください</string>
-    <string name="settings_48574b">こんにちは、IRIDISです。すべてあなたのスマホ上で動くAIアシスタントです。</string>
+    <string name="settings_48574b">こんにちは、小海兔AIです。すべてあなたのスマホ上で動くAIアシスタントです。</string>
     <string name="settings_4f2890">試聴に失敗しました：%1$s</string>
     <string name="settings_fd2ddd">録音に失敗しました：%1$s</string>
     <string name="settings_c34bda">音声を読み込み中…</string>
@@ -1305,7 +1305,7 @@
     <string name="settings_dc251b">未完了のダウンロードを整理（%1$s）</string>
     <string name="settings_8d4d33">\u0020· %1$s 個のファイル</string>
     <string name="settings_00ff10">計算中…</string>
-    <string name="settings_e433ac">IRIDIS の使用量</string>
+    <string name="settings_e433ac">小海兔AI の使用量</string>
     <string name="settings_080d83">\u0020· 端末の空き %1$s</string>
     <string name="settings_03e3be">\u0020· 更新中…</string>
     <string name="settings_5005da">すべてのチャット履歴を削除しますか？</string>
@@ -1318,7 +1318,7 @@
     <string name="settings_a64c10">%1$s にあり、アプリの使用量には含まれません</string>
     <string name="settings_027203">モデルをダウンロードフォルダへ移動</string>
     <string name="settings_5b633a">モデルを移動中…</string>
-    <string name="settings_506943">現在はアプリ内に保存され、アンインストール時に一緒に削除されます。ダウンロード/IRIDIS に保存すれば再インストールしても消えません</string>
+    <string name="settings_506943">現在はアプリ内に保存され、アンインストール時に一緒に削除されます。ダウンロード/小海兔AI に保存すれば再インストールしても消えません</string>
     <string name="settings_f08a87">ティアごとのスレッド・コア・優先度。初期値はこの端末のチップに合わせて設定。</string>
     <string name="settings_6fc6f4">CPU バックエンド：プロファイルで推論スレッド数・コア・優先度が決まります</string>
     <string name="settings_7588ab">（現在）</string>
@@ -1478,7 +1478,7 @@
     <string name="data_a69177">リポジトリ %1$s が見つかりません</string>
     <string name="data_65e200">ダウンロードに失敗しました</string>
     <string name="data_b25c4c">\u0020ダウンロード失敗：</string>
-    <string name="data_6a6291">このリポジトリはログインまたはアクセス申請が必要で、IRIDIS ではまだダウンロードできません。別のリポジトリ（unsloth、bartowski、lmstudio-community の同名モデルなど）を選んでください</string>
+    <string name="data_6a6291">このリポジトリはログインまたはアクセス申請が必要で、小海兔AI ではまだダウンロードできません。別のリポジトリ（unsloth、bartowski、lmstudio-community の同名モデルなど）を選んでください</string>
     <string name="data_3e6ca1">自動（推奨）</string>
     <string name="data_01529c">ModelScope（魔搭）</string>
     <string name="data_662005">ModelScope</string>
@@ -1574,7 +1574,7 @@
     <string name="voice_077027">%1$s の検証に失敗しました。再ダウンロードしてください</string>
     <string name="agent_2b9315">モデルが %1$s 秒間出力を開始しないため停止しました（画像処理が遅いか停止）。小さい画像認識モデルに切り替えるか、ログをエクスポートしてください</string>
     <string name="agent_5efc4f">モデルが %1$s 秒以内に 1 ステップを完了しなかったため停止しました</string>
-    <string name="agent_13f110">先に 設定 › ユーザー補助 で「IRIDIS GUI」をオンにしてください</string>
+    <string name="agent_13f110">先に 設定 › ユーザー補助 で「小海兔AI GUI」をオンにしてください</string>
     <string name="agent_f3f28a">先に画像認識対応モデルを読み込んでください</string>
     <string name="agent_b50199">現在のモデルは画像を認識できません：GUI エージェントには視覚モデルが必要です（例：Qwen3-VL、MAI-UI、AutoGLM-Phone）</string>
     <string name="agent_c9e2c3">実行中</string>
@@ -1694,9 +1694,9 @@
     <string name="files_6fc1e3">名前に / \\ : * ? \" &lt; &gt; | などの文字は使えません</string>
     <string name="files_1946a5">名前を . や .. にしたり、. で始めたりはできません</string>
     <string name="files_d36ec9">同じ名前のファイルまたはフォルダがあります</string>
-    <string name="files_ca25a3">これは IRIDIS のシステムフォルダ名のため使用できません</string>
-    <string name="files_fc1127">これは音声モデルフォルダ内のファイルです。名前変更や削除をすると、IRIDIS がこの音声パックを見つけられなくなる可能性があります。</string>
-    <string name="files_067a54">これはモデルフォルダ内のファイルです。名前変更や削除をすると、IRIDIS がこのモデルを見つけられなくなる可能性があります。</string>
+    <string name="files_ca25a3">これは 小海兔AI のシステムフォルダ名のため使用できません</string>
+    <string name="files_fc1127">これは音声モデルフォルダ内のファイルです。名前変更や削除をすると、小海兔AI がこの音声パックを見つけられなくなる可能性があります。</string>
+    <string name="files_067a54">これはモデルフォルダ内のファイルです。名前変更や削除をすると、小海兔AI がこのモデルを見つけられなくなる可能性があります。</string>
     <string name="files_68105f">作成に失敗しました（書き込み権限がない可能性）</string>
     <string name="files_d45d7f">名前は変更されていません</string>
     <string name="files_d3df5a">名前の変更に失敗しました（書き込み権限がない可能性）</string>
@@ -1752,7 +1752,7 @@
     <string name="imagegen_8812a7">空きメモリが不足しています（必要 %1$sMB、現在 %2$sMB）</string>
     <string name="imagegen_0a60ac">はい</string>
     <string name="imagegen_c9744f">いいえ</string>
-    <string name="imagegen_04ac56">【IRIDIS 画像生成セルフテスト】</string>
+    <string name="imagegen_04ac56">【小海兔AI 画像生成セルフテスト】</string>
     <string name="imagegen_60f471">チップ：%1$s</string>
     <string name="imagegen_7777a5">QNN ランタイム：%1$s</string>
     <string name="imagegen_c2180a">QNN バックエンド：%1$s</string>
@@ -1775,14 +1775,14 @@
     <string name="data_b8949d">%1$s年</string>
     <string name="util_20dce2">ツール</string>
     <string name="util_10f88b">バックアップの目録が破損しています</string>
-    <string name="util_4cb4dd">IRIDIS のバックアップファイルではありません</string>
+    <string name="util_4cb4dd">小海兔AI のバックアップファイルではありません</string>
     <string name="util_bfb93b">バックアップ形式が無効です</string>
-    <string name="util_c7042d">このバックアップは新しいバージョンの IRIDIS のものです（形式 %1$s）。先にアプリを更新してください</string>
-    <string name="util_584fd2">IRIDIS / IRIS のバックアップファイルではありません</string>
+    <string name="util_c7042d">このバックアップは新しいバージョンの 小海兔AI のものです（形式 %1$s）。先にアプリを更新してください</string>
+    <string name="util_584fd2">小海兔AI / IRIS のバックアップファイルではありません</string>
     <string name="engine_35156c">おすすめ：このモデルは CPU の方が速く読み込めます（任意）</string>
     <string name="engine_52746f">CPU に切り替え</string>
     <string name="engine_fc5278">%1$s：端末の空き容量は約 %2$s、GPU コンパイルキャッシュには約 %3$s 必要です。書き込めない可能性があり、毎回再コンパイルが必要になります。空き容量を増やすと読み込みが大幅に速くなります。</string>
-    <string name="engine_b8f9e9">前回の GPU 読み込みが完了しませんでした（アプリが終了またはシステムにより凍結）。今回は再コンパイルが必要です。読み込み中は IRIDIS を起動したままにしてください。完了後は大幅に速くなります。</string>
+    <string name="engine_b8f9e9">前回の GPU 読み込みが完了しませんでした（アプリが終了またはシステムにより凍結）。今回は再コンパイルが必要です。読み込み中は 小海兔AI を起動したままにしてください。完了後は大幅に速くなります。</string>
     <string name="engine_496c6c">GPU（OpenCL）の読み込みが停止したため CPU に切り替えました。モデル設定で GPU を再試行できます</string>
     <string name="engine_65bbe5">OpenCL %1$s 秒進捗なし · 進捗 %2$s</string>
     <string name="engine_e222fc">読み込みをキャンセルしました。低レベルの読み込み処理は途中で中断できず、終了後すぐにメモリを解放します。その間の再読み込みは待機列に入ります。</string>
@@ -1816,7 +1816,7 @@
     <string name="geniex241_loadfail">The AI Hub bundle failed to load, usually a QAIRT version or chip mismatch: download the bundle for this chip, built with QAIRT ≤ %1$s</string>
     <string name="geniex241_oldrt">An older GenieX runtime (%1$s) is installed; this version needs %2$s (QAIRT %3$s). Please download it again</string>
     <string name="geniex241_arch">This QAIRT bundle was built for %1$s (Hexagon V%2$d), this phone is %3$s (Hexagon V%4$d), so the NPU cannot load it. Download the bundle for this chip on AI Hub</string>
-    <string name="geniex241_qairt">This QAIRT bundle was built with QAIRT %1$s, newer than the QAIRT %2$s in the GenieX runtime of IRIDIS. Use a bundle built with QAIRT ≤ %2$s</string>
+    <string name="geniex241_qairt">This QAIRT bundle was built with QAIRT %1$s, newer than the QAIRT %2$s in the GenieX runtime of 小海兔AI. Use a bundle built with QAIRT ≤ %2$s</string>
     <string name="sd241_lowmem_gpu">Low memory: %1$s GB free, %2$d×%3$d needs about %4$s GB and may freeze. Pick a smaller size or tap “Use CPU”</string>
     <string name="sd241_lowmem_cpu">Low memory: %1$s GB free, %2$d×%3$d needs about %4$s GB. Pick a smaller size or close background apps</string>
     <string name="sd241_on_gpu">Runs on the GPU (Vulkan), text encoder on the CPU</string>
@@ -1866,7 +1866,7 @@
     <string name="dl244_preparing">準備中…</string>
     <string name="dl244_done">%1$s のダウンロードが完了しました</string>
     <string name="dl244_failed">%1$s のダウンロードに失敗しました</string>
-    <string name="dl244_done_hint">タップして IRIDIS を開き、モデル画面で読み込んでください</string>
+    <string name="dl244_done_hint">タップして 小海兔AI を開き、モデル画面で読み込んでください</string>
     <string name="mm245_copying">ビジョンプロジェクタをコピー中…</string>
     <string name="mm245_attach_failed">接続できませんでした：%1$s</string>
     <string name="mm245_incomplete">%1$s を完全にコピーできませんでした。もう一度お試しください</string>
@@ -2227,8 +2227,8 @@
     <string name="v272_cfg_exported">設定をエクスポートしました（キャラクターカード %1$d 枚）</string>
     <string name="v272_cfg_imported">設定 %1$d 項目とキャラクターカード %2$d 枚をインポート、%3$d 項目をスキップ</string>
     <string name="v272_cfg_failed">インポートに失敗しました：%1$s</string>
-    <string name="v272_cfg_bad">IRIDIS の設定ファイルではありません</string>
-    <string name="v272_cfg_confirm">IRIDIS %1$s（%2$s）から、キャラクターカード %3$d 枚。インポートすると現在の設定を上書きし、同名のカードは置き換えられます。</string>
+    <string name="v272_cfg_bad">小海兔AI の設定ファイルではありません</string>
+    <string name="v272_cfg_confirm">小海兔AI %1$s（%2$s）から、キャラクターカード %3$d 枚。インポートすると現在の設定を上書きし、同名のカードは置き換えられます。</string>
     <string name="v272_kb_truncated">先頭 %1$d 万字のみ · %2$d 段</string>
     <string name="v272_kb_toolarge">%1$d 件のファイルがサイズ上限を超えたため未登録：%2$s</string>
     <string name="v272_kb_skip_title">インポートされなかったファイルがあります</string>
@@ -2268,7 +2268,7 @@
     <string name="v30_pk_image_tags">AI プロンプト補完（タグ）</string>
     <string name="v30_pk_screen">フローティング · 画面認識</string>
     <string name="v30_pk_ask">フローティング · AI に質問</string>
-    <string name="v30_widget_label">IRIDIS ショートカット</string>
+    <string name="v30_widget_label">小海兔AI ショートカット</string>
     <string name="v30_w_chat">新しいチャット</string>
     <string name="v30_w_voice">音声</string>
     <string name="v30_w_image">画像生成</string>
@@ -2287,7 +2287,7 @@
     <string name="v30_fl_ask">AI に質問</string>
     <string name="v30_fl_interpret_tip">「開始」を押して話すか音声を流すと、一文ずつ翻訳します。</string>
     <string name="v30_fl_screen_tip">見たい画面に切り替えて「開始」。</string>
-    <string name="v30_fl_need_a11y">先に 設定 › ユーザー補助 で IRIDIS をオンに。</string>
+    <string name="v30_fl_need_a11y">先に 設定 › ユーザー補助 で 小海兔AI をオンに。</string>
     <string name="v30_fl_need_mic">マイク権限が必要です。アプリで一度音声を使ってください。</string>
     <string name="v30_fl_listening">聞いています…</string>
     <string name="v30_fl_reading">画面を読み取り中…</string>
@@ -2342,7 +2342,7 @@
     <string name="v31_pq_normal">着信音をオンにしました</string>
     <string name="v31_pq_perm">権限が必要です。設定を開きました</string>
     <string name="v31_pq_fail">できませんでした：%1$s</string>
-    <string name="v31_fl_app">IRIDIS を開く</string>
+    <string name="v31_fl_app">小海兔AI を開く</string>
     <string name="v31_is_saved">端末に保存しました</string>
     <string name="v31_is_gen">生成中</string>
     <string name="v31_fl_tr_screen">画面翻訳</string>
@@ -2496,10 +2496,10 @@
     <string name="v316_contribute">開発に参加</string>
     <string name="v316_contribute_sub">Issue と Pull Request を歓迎。まずはコントリビュートガイドへ</string>
     <string name="v316_official">公式の配布先</string>
-    <string name="v316_official_sub">IRIDIS の公式版は GitHub Releases と QQ グループでのみ無料で配布しています。他で購入した場合は公式ではありません。返金を求めてください。</string>
+    <string name="v316_official_sub">小海兔AI の公式版は GitHub Releases と QQ グループでのみ無料で配布しています。他で購入した場合は公式ではありません。返金を求めてください。</string>
     <string name="v316_tour_layout_t">ホームのレイアウト</string>
     <string name="v316_tour_layout_b">上部バーと入力欄のボタンはドラッグで並べ替えできます。</string>
-    <string name="b316_n1">「IRIDIS について」に「作者とコミュニティ」を追加：作者、GitHub のソース、QQ グループ（タップで QR コード、番号コピー可）、開発への参加、公式の配布先。</string>
+    <string name="b316_n1">「小海兔AI について」に「作者とコミュニティ」を追加：作者、GitHub のソース、QQ グループ（タップで QR コード、番号コピー可）、開発への参加、公式の配布先。</string>
     <string name="b316_n2">ガイドを更新：サイドバーのショートカットに AI ツールボックスを追加し、「ホームのレイアウト」の手順を追加。</string>
     <string name="v316_kvdisk_sub">新しい会話の出だしが速い</string>
     <string name="v316_autothreads_sub">最速のスレッド数を自動で探す</string>

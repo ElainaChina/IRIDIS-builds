@@ -144,7 +144,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         val d = _bench.value as? Bench.Done ?: return
         val text = com.iris.localai.engine.BenchText.format(android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL, d.model, d.backend, d.rows, d.extra)
         val cm = getApplication<Application>().getSystemService(android.content.ClipboardManager::class.java)
-        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", text)) }
+        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("小海兔AI", text)) }
     }
     fun applyThreads(n: Int) { update { it.copy(threads = n) }; dismissBenchmark() }
 

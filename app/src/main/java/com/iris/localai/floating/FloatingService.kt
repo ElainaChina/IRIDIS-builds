@@ -287,7 +287,7 @@ class FloatingService : Service() {
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
             elevation = dp(6f).toFloat()
             alpha = 0f; scaleX = 0.4f; scaleY = 0.4f
-            contentDescription = "IRIDIS"
+            contentDescription = "小海兔AI"
         }
         val sw = resources.displayMetrics.widthPixels
         bubbleLp = WindowManager.LayoutParams(
@@ -695,7 +695,7 @@ class FloatingService : Service() {
     private fun copyOut() {
         val t = output?.text?.toString().orEmpty()
         if (t.isBlank()) return
-        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", t))
+        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("小海兔AI", t))
     }
 
     private fun show(t: String) { output?.text = t }
@@ -911,7 +911,7 @@ class FloatingService : Service() {
                 v.text = I18n.s(if (showing) R.string.v31_fl_ov_tr else R.string.v31_fl_ov_orig)
             }
             btn(I18n.s(R.string.v31_fl_ov_copy)) { v ->
-                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", overlayText))
+                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("小海兔AI", overlayText))
                 v.text = I18n.s(R.string.v31_fl_ov_copied)
             }
             btn(I18n.s(R.string.v31_fl_ov_close)) { closeOverlay() }

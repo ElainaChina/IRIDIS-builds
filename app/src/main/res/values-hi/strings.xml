@@ -2,11 +2,11 @@
 <!-- 2.3.1 多语言界面: generated from /workspace/work/i18n (gen.py); keys are area_md5(简中)[:6] -->
 <resources>
     <string name="api_channel_name">लोकल API सेवा</string>
-    <string name="api_notification_title">IRIDIS API सेवा चल रही है</string>
+    <string name="api_notification_title">小海兔AI API सेवा चल रही है</string>
     <string name="api_notification_text">OpenAI-संगत API · पोर्ट %1$d</string>
     <string name="api_stop">रोकें</string>
-    <string name="gui_a11y_label">IRIDIS GUI</string>
-    <string name="gui_a11y_desc">जब आप कोई काम शुरू करते हैं, तो IRIDIS का GUI एजेंट स्क्रीन (स्क्रीनशॉट और UI तत्व) देखकर आपकी ओर से टैप, स्वाइप और टाइप करता है। यह केवल काम चलने के दौरान काम करता है और फ़्लोटिंग बार से कभी भी रोका जा सकता है; भुगतान, भेजने या हटाने से पहले पूछता है। स्क्रीन केवल डिवाइस के मॉडल प्रोसेस करते हैं, कुछ भी अपलोड नहीं होता। फ़्लोटिंग बबल का स्क्रीन पढ़ना और स्क्रीन अनुवाद भी स्क्रीन का टेक्स्ट पढ़ने के लिए इसका उपयोग करते हैं।</string>
+    <string name="gui_a11y_label">小海兔AI GUI</string>
+    <string name="gui_a11y_desc">जब आप कोई काम शुरू करते हैं, तो 小海兔AI का GUI एजेंट स्क्रीन (स्क्रीनशॉट और UI तत्व) देखकर आपकी ओर से टैप, स्वाइप और टाइप करता है। यह केवल काम चलने के दौरान काम करता है और फ़्लोटिंग बार से कभी भी रोका जा सकता है; भुगतान, भेजने या हटाने से पहले पूछता है। स्क्रीन केवल डिवाइस के मॉडल प्रोसेस करते हैं, कुछ भी अपलोड नहीं होता। फ़्लोटिंग बबल का स्क्रीन पढ़ना और स्क्रीन अनुवाद भी स्क्रीन का टेक्स्ट पढ़ने के लिए इसका उपयोग करते हैं।</string>
     <string name="lang_system">सिस्टम के अनुसार</string>
     <string name="lang_code">hi</string>
     <string name="kb232_meter">ज्ञानकोष %1$s tok</string>
@@ -105,7 +105,7 @@
     <string name="ws233_p_outside">फ़ोल्डर फ़ोन स्टोरेज या SD कार्ड पर नहीं है</string>
     <string name="ws233_p_root">स्टोरेज रूट नहीं चल सकता; कोई सब-फ़ोल्डर चुनें</string>
     <string name="ws233_p_android">Android सिस्टम फ़ोल्डर नहीं चल सकते</string>
-    <string name="ws233_p_reserved">इस फ़ोल्डर में IRIDIS के मॉडल, ज्ञानकोष आदि हैं</string>
+    <string name="ws233_p_reserved">इस फ़ोल्डर में 小海兔AI के मॉडल, ज्ञानकोष आदि हैं</string>
     <string name="ws233_p_write">फ़ोल्डर मौजूद नहीं है या लिखा नहीं जा सकता</string>
     <string name="ws233_fallback">; एजेंट वर्कस्पेस अभी डिफ़ॉल्ट स्थान इस्तेमाल करेगा</string>
     <string name="ws233_pick_title">वर्कस्पेस फ़ोल्डर चुनें</string>
@@ -121,7 +121,7 @@
     <string name="mm235_badge">विज़न</string>
     <string name="mm235_later">बाद में</string>
     <string name="mm235_offer">%1$s आयात हुआ। यदि यह विज़न मॉडल है, तो इसकी mmproj फ़ाइल जोड़ें।</string>
-    <string name="ui_271348">पिछली बार IRIDIS अचानक बंद हो गया था</string>
+    <string name="ui_271348">पिछली बार 小海兔AI अचानक बंद हो गया था</string>
     <string name="ui_79d3ab">कॉपी करें</string>
     <string name="ui_b15d91">बंद करें</string>
     <string name="ui_406ea7">नीचे दी गई जानकारी कॉपी करके डेवलपर को भेजें, इससे समस्या जल्दी मिलेगी।</string>
@@ -164,8 +164,8 @@
     <string name="chat_035516">मॉडल और लोडिंग</string>
     <string name="chat_859362">चैट</string>
     <string name="chat_72fbb9">एजेंट</string>
-    <string name="chat_6f6822">IRIDIS को संदेश भेजें</string>
-    <string name="chat_db0873">IRIDIS एजेंट को सौंपें (टूल इस्तेमाल कर सकता है)</string>
+    <string name="chat_6f6822">小海兔AI को संदेश भेजें</string>
+    <string name="chat_db0873">小海兔AI एजेंट को सौंपें (टूल इस्तेमाल कर सकता है)</string>
     <string name="chat_21d68b">सोचें</string>
     <string name="chat_e3d835">यह मॉडल सोचने (थिंकिंग) का समर्थन नहीं करता। चालू करने के लिए समर्थन वाला मॉडल चुनें</string>
     <string name="chat_c8bcad">सुन रहा है — खत्म करने के लिए छोड़ें, रद्द करने के लिए ऊपर स्वाइप करें</string>
@@ -428,7 +428,7 @@
     <string name="settings_5b7998">स्टोरेज</string>
     <string name="settings_12ecbe">सभी चैट हटाएँ</string>
     <string name="settings_78944f">जानकारी और डीबग</string>
-    <string name="settings_699379">IRIDIS के बारे में</string>
+    <string name="settings_699379">小海兔AI के बारे में</string>
     <string name="settings_e45c28">पिछला क्रैश लॉग एक्सपोर्ट करें</string>
     <string name="settings_0b6cea">इकट्ठा हो रहा है…</string>
     <string name="settings_dec892">:\u0020</string>
@@ -540,7 +540,7 @@
     <string name="settings_2a0f92">मौजूदा मॉडल से प्रीफ़िल और जनरेशन गति मापता है; CPU पर 4–8 थ्रेड की तुलना, लगभग 1 मिनट</string>
     <string name="settings_81d9f5">जानकारी</string>
     <string name="settings_50322d">ऐप लाइसेंस · Apache-2.0</string>
-    <string name="settings_521717">IRIDIS का सोर्स कोड Apache License 2.0 के तहत खुला है</string>
+    <string name="settings_521717">小海兔AI का सोर्स कोड Apache License 2.0 के तहत खुला है</string>
     <string name="settings_4236d8">पूरे लाइसेंस पाठ</string>
     <string name="settings_48b9fe">तृतीय-पक्ष घटकों के मूल लाइसेंस देखें</string>
     <string name="settings_843d86">ओपन-सोर्स घटक</string>
@@ -640,7 +640,7 @@
     <string name="agent_71a0cc">कोई जवाब नहीं</string>
     <string name="imagegen_fd6e80">ठीक</string>
     <string name="imagegen_acd5cb">विफल</string>
-    <string name="files_a0b599">पथ IRIDIS के बाहर है</string>
+    <string name="files_a0b599">पथ 小海兔AI के बाहर है</string>
     <string name="agent_7ad823">वेब खोज</string>
     <string name="agent_a31d9b">SearXNG पता, जैसे https://searx.example.org</string>
     <string name="agent_add6ac">\"Google/Bing (ब्राउज़र)\" बिल्ट-इन ब्राउज़र में खोजता है; कैप्चा आए तो ब्राउज़र पेज पर एक बार हल करें। बाकी सेवाओं को केवल खोज शब्द मिलते हैं। अपने SearXNG के लिए सार्वजनिक पता चाहिए।</string>
@@ -656,7 +656,7 @@
     <string name="agent_9344b8">बैकअप एक्सपोर्ट करें</string>
     <string name="agent_3febe2">चैट, मेमोरी, स्किल, मॉडल कॉन्फ़िग और सेटिंग (मॉडल व वॉइस पैक नहीं)</string>
     <string name="agent_90c045">बैकअप इम्पोर्ट करें</string>
-    <string name="agent_9023e9">मौजूदा चैट और सेटिंग बदल देगा; पूरा होने पर IRIDIS फिर शुरू होगा</string>
+    <string name="agent_9023e9">मौजूदा चैट और सेटिंग बदल देगा; पूरा होने पर 小海兔AI फिर शुरू होगा</string>
     <string name="agent_609e15">लॉग एक्सपोर्ट करें</string>
     <string name="agent_ad19c0">इस सत्र के लॉग; समस्या बताते समय साथ भेजें</string>
     <string name="agent_b08bb8">सहेजने की जगह चुनें</string>
@@ -669,7 +669,7 @@
     <string name="agent_5afd82">इम्पोर्ट विफल: %1$s</string>
     <string name="agent_c2a42c">संस्करण: %1$s\nतारीख: %2$s\nफ़ाइलें: %3$s</string>
     <string name="agent_05df6c">\nइसमें API कुंजियाँ हैं</string>
-    <string name="agent_f7cd9b">\n\nमौजूदा चैट, मेमोरी और सेटिंग बैकअप से बदल दी जाएँगी; इम्पोर्ट के बाद IRIDIS फिर शुरू होगा।</string>
+    <string name="agent_f7cd9b">\n\nमौजूदा चैट, मेमोरी और सेटिंग बैकअप से बदल दी जाएँगी; इम्पोर्ट के बाद 小海兔AI फिर शुरू होगा।</string>
     <string name="agent_c48c91">कस्टम स्किल %1$s/&lt;नाम&gt;/SKILL.md में रखें</string>
     <string name="agent_0062b5">\u0020(प्राइवेट फ़ोल्डर मोड में ऐप के अंदर)। एजेंट इन्हें केवल \"स्किल\" टूल से पढ़ सकता है, बदल नहीं सकता।</string>
     <string name="agent_82dbde">बहु-चरण कामों में पहले चरण दिखाए, आपकी पुष्टि के बाद चलाए</string>
@@ -753,9 +753,9 @@
     <string name="agent_b2740e">GUI एजेंट (प्रायोगिक)</string>
     <string name="agent_0413be">चालू · स्क्रीन देखकर आपकी ओर से टैप, स्वाइप और टाइप कर सकता है</string>
     <string name="agent_96cd4a">सिस्टम सेटिंग में चालू, कनेक्ट हो रहा है…</string>
-    <string name="agent_2696c0">बंद · टैप करके सिस्टम सेटिंग › एक्सेसिबिलिटी › डाउनलोड किए गए ऐप › IRIDIS GUI चालू करें</string>
+    <string name="agent_2696c0">बंद · टैप करके सिस्टम सेटिंग › एक्सेसिबिलिटी › डाउनलोड किए गए ऐप › 小海兔AI GUI चालू करें</string>
     <string name="agent_fd59e1">\"प्रतिबंधित सेटिंग\" दिखे तो: यहाँ टैप करके ऐप जानकारी खोलें, ऊपर दाईं ओर ⋮ › प्रतिबंधित सेटिंग की अनुमति दें, फिर लौटकर चालू करें</string>
-    <string name="agent_76907b">हाल के ऐप साफ़ करने पर सिस्टम एक्सेसिबिलिटी बंद कर देता है: हाल के ऐप में IRIDIS लॉक करें और बैटरी को बिना रोक रखें।</string>
+    <string name="agent_76907b">हाल के ऐप साफ़ करने पर सिस्टम एक्सेसिबिलिटी बंद कर देता है: हाल के ऐप में 小海兔AI लॉक करें और बैटरी को बिना रोक रखें।</string>
     <string name="agent_b1aa64">स्क्रीन देखना → सोचना → करना। चित्र समझने वाला लोकल मॉडल चाहिए (जैसे Qwen3-VL, MAI-UI, AutoGLM-Phone)। ऊपर की फ़्लोटिंग बार से कभी भी रोकें; भुगतान, भेजने या हटाने से पहले पूछता है।</string>
     <string name="agent_6279dc">एक्सेसिबिलिटी सेवा</string>
     <string name="agent_281ed1">प्रतिबंधित सेटिंग की अनुमति दें</string>
@@ -774,7 +774,7 @@
     <string name="agent_5e213d">चालू करें</string>
     <string name="agent_0415c4">प्रतिबंधित सेटिंग</string>
     <string name="agent_946fdd">चित्र समझने वाला मॉडल चाहिए</string>
-    <string name="agent_ca727f">फ़ोन चलाने के लिए \"IRIDIS GUI\" एक्सेसिबिलिटी सेवा चाहिए।\n\"चालू करें\" पर टैप करें: सिस्टम सेटिंग › एक्सेसिबिलिटी › डाउनलोड किए गए ऐप › IRIDIS GUI › चालू।\n\"प्रतिबंधित सेटिंग\" दिखे तो \"प्रतिबंधित सेटिंग\" पर टैप करके ऐप जानकारी खोलें, ऊपर दाईं ओर ⋮ › प्रतिबंधित सेटिंग की अनुमति दें, फिर लौटकर चालू करें। उसके बाद चैट में फिर से कहें।\n</string>
+    <string name="agent_ca727f">फ़ोन चलाने के लिए \"小海兔AI GUI\" एक्सेसिबिलिटी सेवा चाहिए।\n\"चालू करें\" पर टैप करें: सिस्टम सेटिंग › एक्सेसिबिलिटी › डाउनलोड किए गए ऐप › 小海兔AI GUI › चालू।\n\"प्रतिबंधित सेटिंग\" दिखे तो \"प्रतिबंधित सेटिंग\" पर टैप करके ऐप जानकारी खोलें, ऊपर दाईं ओर ⋮ › प्रतिबंधित सेटिंग की अनुमति दें, फिर लौटकर चालू करें। उसके बाद चैट में फिर से कहें।\n</string>
     <string name="agent_88f86e">फ़ोन चलाने के लिए स्क्रीन देख सकने वाला चित्र-मॉडल चाहिए। कोई विज़न मॉडल (जैसे Qwen3-VL MNN) लोड करके फिर कहें।</string>
     <string name="agent_7e4333">नॉलेज बेस</string>
     <string name="agent_bc270f">नॉलेज बेस इस्तेमाल करें</string>
@@ -879,7 +879,7 @@
     <string name="agent_678b16">योजना %1$s/%2$s</string>
     <string name="agent_ed1da1">योजना साफ़ करें</string>
     <string name="agent_edb1e1">एजेंट का बिल्ट-इन ब्राउज़र; यहाँ देखें या खुद लॉग इन करें</string>
-    <string name="agent_fc83b5">एजेंट यही ब्राउज़र इस्तेमाल करता है; लॉगिन जानकारी सिर्फ़ IRIDIS में रहती है। जिन साइटों पर लॉगिन चाहिए, पहले यहाँ लॉग इन करें।</string>
+    <string name="agent_fc83b5">एजेंट यही ब्राउज़र इस्तेमाल करता है; लॉगिन जानकारी सिर्फ़ 小海兔AI में रहती है। जिन साइटों पर लॉगिन चाहिए, पहले यहाँ लॉग इन करें।</string>
     <string name="agent_5094c1">पीछे</string>
     <string name="agent_efd030">URL डालें या खोजें</string>
     <string name="chat_d9eb6f">\"</string>
@@ -955,7 +955,7 @@
     <string name="files_9f2ce6">दूसरे ऐप में खोलें</string>
     <string name="files_096449">व्यू</string>
     <string name="files_8a8b89">सिस्टम</string>
-    <string name="files_b1e01a">बंद · सिर्फ़ IRIDIS की बनाई फ़ाइलें दिखती हैं। Download/IRIDIS में रखे मॉडल और फ़ाइलें देखने के लिए टैप करके सिस्टम सेटिंग में चालू करें</string>
+    <string name="files_b1e01a">बंद · सिर्फ़ 小海兔AI की बनाई फ़ाइलें दिखती हैं। Download/IRIDIS में रखे मॉडल और फ़ाइलें देखने के लिए टैप करके सिस्टम सेटिंग में चालू करें</string>
     <string name="files_28bcd7">Download/IRIDIS नहीं मिला</string>
     <string name="files_536c9d">बाहरी स्टोरेज उपलब्ध नहीं, या फ़ोल्डर अभी बना नहीं / पढ़ा नहीं जा सकता</string>
     <string name="files_c360e9">क्रम</string>
@@ -1191,7 +1191,7 @@
     <string name="settings_99db9d">पहले एक मॉडल लोड करें</string>
     <string name="settings_7a658c">कोई सिस्टम TTS इंजन उपलब्ध नहीं</string>
     <string name="settings_87feec">पहले एक वॉइस मॉडल डाउनलोड करके चुनें</string>
-    <string name="settings_48574b">नमस्ते, मैं IRIDIS हूँ, एक स्मार्ट असिस्टेंट जो पूरी तरह आपके फ़ोन पर चलता है।</string>
+    <string name="settings_48574b">नमस्ते, मैं 小海兔AI हूँ, एक स्मार्ट असिस्टेंट जो पूरी तरह आपके फ़ोन पर चलता है।</string>
     <string name="settings_4f2890">सुनना विफल: %1$s</string>
     <string name="settings_fd2ddd">रिकॉर्डिंग विफल: %1$s</string>
     <string name="settings_c34bda">ऑडियो पढ़ा जा रहा है…</string>
@@ -1305,7 +1305,7 @@
     <string name="settings_dc251b">अधूरे डाउनलोड साफ़ करें (%1$s)</string>
     <string name="settings_8d4d33">\u0020· %1$s फ़ाइलें</string>
     <string name="settings_00ff10">गणना हो रही है…</string>
-    <string name="settings_e433ac">IRIDIS द्वारा उपयोग</string>
+    <string name="settings_e433ac">小海兔AI द्वारा उपयोग</string>
     <string name="settings_080d83">\u0020· फ़ोन में %1$s खाली</string>
     <string name="settings_03e3be">\u0020· अपडेट हो रहा है…</string>
     <string name="settings_5005da">सारा चैट इतिहास हटाएँ?</string>
@@ -1478,7 +1478,7 @@
     <string name="data_a69177">रिपॉज़िटरी %1$s नहीं मिला</string>
     <string name="data_65e200">डाउनलोड विफल</string>
     <string name="data_b25c4c">\u0020डाउनलोड विफल:</string>
-    <string name="data_6a6291">इस रिपॉज़िटरी के लिए लॉगिन या एक्सेस अनुमति चाहिए, जो IRIDIS अभी सपोर्ट नहीं करता। कोई दूसरा रिपॉज़िटरी चुनें (जैसे unsloth, bartowski या lmstudio-community का वही मॉडल)</string>
+    <string name="data_6a6291">इस रिपॉज़िटरी के लिए लॉगिन या एक्सेस अनुमति चाहिए, जो 小海兔AI अभी सपोर्ट नहीं करता। कोई दूसरा रिपॉज़िटरी चुनें (जैसे unsloth, bartowski या lmstudio-community का वही मॉडल)</string>
     <string name="data_3e6ca1">ऑटो (अनुशंसित)</string>
     <string name="data_01529c">ModelScope</string>
     <string name="data_662005">ModelScope</string>
@@ -1574,7 +1574,7 @@
     <string name="voice_077027">%1$s की जाँच विफल, कृपया फिर से डाउनलोड करें</string>
     <string name="agent_2b9315">मॉडल ने %1$s सेकंड तक आउटपुट शुरू नहीं किया (इमेज पढ़ना बहुत धीमा या अटका), रोक दिया गया। छोटा विज़न मॉडल आज़माएँ या लॉग एक्सपोर्ट करें</string>
     <string name="agent_5efc4f">मॉडल ने %1$s सेकंड में एक चरण पूरा नहीं किया, रोक दिया गया</string>
-    <string name="agent_13f110">पहले सेटिंग्स › सुलभता में \"IRIDIS GUI\" चालू करें</string>
+    <string name="agent_13f110">पहले सेटिंग्स › सुलभता में \"小海兔AI GUI\" चालू करें</string>
     <string name="agent_f3f28a">पहले इमेज समझने वाला मॉडल लोड करें</string>
     <string name="agent_b50199">मौजूदा मॉडल इमेज नहीं समझता: GUI एजेंट को विज़न मॉडल चाहिए (जैसे Qwen3-VL, MAI-UI, AutoGLM-Phone)</string>
     <string name="agent_c9e2c3">चल रहा है</string>
@@ -1694,9 +1694,9 @@
     <string name="files_6fc1e3">नाम में / \\ : * ? \" &lt; &gt; | जैसे अक्षर नहीं हो सकते</string>
     <string name="files_1946a5">नाम . या .. नहीं हो सकता, और . से शुरू नहीं हो सकता</string>
     <string name="files_d36ec9">इस नाम की फ़ाइल या फ़ोल्डर पहले से है</string>
-    <string name="files_ca25a3">यह IRIDIS का सिस्टम फ़ोल्डर नाम है, इसका उपयोग नहीं हो सकता</string>
-    <string name="files_fc1127">यह फ़ाइल वॉइस मॉडल फ़ोल्डर में है। नाम बदलने या हटाने पर IRIDIS यह वॉइस पैक नहीं ढूँढ पाएगा।</string>
-    <string name="files_067a54">यह फ़ाइल मॉडल फ़ोल्डर में है। नाम बदलने या हटाने पर IRIDIS यह मॉडल नहीं ढूँढ पाएगा।</string>
+    <string name="files_ca25a3">यह 小海兔AI का सिस्टम फ़ोल्डर नाम है, इसका उपयोग नहीं हो सकता</string>
+    <string name="files_fc1127">यह फ़ाइल वॉइस मॉडल फ़ोल्डर में है। नाम बदलने या हटाने पर 小海兔AI यह वॉइस पैक नहीं ढूँढ पाएगा।</string>
+    <string name="files_067a54">यह फ़ाइल मॉडल फ़ोल्डर में है। नाम बदलने या हटाने पर 小海兔AI यह मॉडल नहीं ढूँढ पाएगा।</string>
     <string name="files_68105f">बनाया नहीं जा सका (शायद लिखने की अनुमति नहीं)</string>
     <string name="files_d45d7f">नाम नहीं बदला</string>
     <string name="files_d3df5a">नाम बदलना विफल (शायद लिखने की अनुमति नहीं)</string>
@@ -1752,7 +1752,7 @@
     <string name="imagegen_8812a7">पर्याप्त मेमोरी नहीं (ज़रूरत %1$sMB, उपलब्ध %2$sMB)</string>
     <string name="imagegen_0a60ac">हाँ</string>
     <string name="imagegen_c9744f">नहीं</string>
-    <string name="imagegen_04ac56">[IRIDIS छवि निर्माण स्व-परीक्षण]</string>
+    <string name="imagegen_04ac56">[小海兔AI छवि निर्माण स्व-परीक्षण]</string>
     <string name="imagegen_60f471">चिप: %1$s</string>
     <string name="imagegen_7777a5">QNN रनटाइम: %1$s</string>
     <string name="imagegen_c2180a">QNN बैकएंड: %1$s</string>
@@ -1775,14 +1775,14 @@
     <string name="data_b8949d">%1$s</string>
     <string name="util_20dce2">टूल्स</string>
     <string name="util_10f88b">बैकअप सूची दूषित है</string>
-    <string name="util_4cb4dd">यह IRIDIS बैकअप फ़ाइल नहीं है</string>
+    <string name="util_4cb4dd">यह 小海兔AI बैकअप फ़ाइल नहीं है</string>
     <string name="util_bfb93b">अमान्य बैकअप प्रारूप</string>
-    <string name="util_c7042d">यह बैकअप IRIDIS के नए संस्करण का है (प्रारूप %1$s), पहले ऐप अपडेट करें</string>
-    <string name="util_584fd2">यह IRIDIS / IRIS बैकअप फ़ाइल नहीं है</string>
+    <string name="util_c7042d">यह बैकअप 小海兔AI के नए संस्करण का है (प्रारूप %1$s), पहले ऐप अपडेट करें</string>
+    <string name="util_584fd2">यह 小海兔AI / IRIS बैकअप फ़ाइल नहीं है</string>
     <string name="engine_35156c">सुझाव: यह मॉडल CPU पर तेज़ी से लोड होता है (वैकल्पिक)</string>
     <string name="engine_52746f">CPU उपयोग करें</string>
     <string name="engine_fc5278">%1$s: फ़ोन में लगभग %2$s जगह बची है, GPU कंपाइल कैश को लगभग %3$s चाहिए। शायद यह न समाए, जिससे हर बार लोड पर दोबारा कंपाइल होगा। जगह खाली करने के बाद लोडिंग काफ़ी तेज़ होगी।</string>
-    <string name="engine_b8f9e9">पिछला GPU लोड पूरा नहीं हुआ (ऐप बंद हुआ या सिस्टम ने रोक दिया), इसलिए दोबारा कंपाइल करना होगा। लोड होते समय IRIDIS चालू रखें, उसके बाद लोडिंग काफ़ी तेज़ होगी।</string>
+    <string name="engine_b8f9e9">पिछला GPU लोड पूरा नहीं हुआ (ऐप बंद हुआ या सिस्टम ने रोक दिया), इसलिए दोबारा कंपाइल करना होगा। लोड होते समय 小海兔AI चालू रखें, उसके बाद लोडिंग काफ़ी तेज़ होगी।</string>
     <string name="engine_496c6c">GPU (OpenCL) लोड अटक गया, CPU पर बदल दिया गया। मॉडल सेटिंग्स में GPU फिर से आज़मा सकते हैं</string>
     <string name="engine_65bbe5">OpenCL: %1$ss से कोई प्रगति नहीं · प्रगति %2$s</string>
     <string name="engine_e222fc">लोड रद्द किया गया। निचले स्तर का लोड चरण बीच में रोका नहीं जा सकता, खत्म होते ही मेमोरी खाली होगी। इस बीच दोबारा लोड करने पर वह कतार में रहेगा।</string>
@@ -1816,7 +1816,7 @@
     <string name="geniex241_loadfail">The AI Hub bundle failed to load, usually a QAIRT version or chip mismatch: download the bundle for this chip, built with QAIRT ≤ %1$s</string>
     <string name="geniex241_oldrt">An older GenieX runtime (%1$s) is installed; this version needs %2$s (QAIRT %3$s). Please download it again</string>
     <string name="geniex241_arch">This QAIRT bundle was built for %1$s (Hexagon V%2$d), this phone is %3$s (Hexagon V%4$d), so the NPU cannot load it. Download the bundle for this chip on AI Hub</string>
-    <string name="geniex241_qairt">This QAIRT bundle was built with QAIRT %1$s, newer than the QAIRT %2$s in the GenieX runtime of IRIDIS. Use a bundle built with QAIRT ≤ %2$s</string>
+    <string name="geniex241_qairt">This QAIRT bundle was built with QAIRT %1$s, newer than the QAIRT %2$s in the GenieX runtime of 小海兔AI. Use a bundle built with QAIRT ≤ %2$s</string>
     <string name="sd241_lowmem_gpu">Low memory: %1$s GB free, %2$d×%3$d needs about %4$s GB and may freeze. Pick a smaller size or tap “Use CPU”</string>
     <string name="sd241_lowmem_cpu">Low memory: %1$s GB free, %2$d×%3$d needs about %4$s GB. Pick a smaller size or close background apps</string>
     <string name="sd241_on_gpu">Runs on the GPU (Vulkan), text encoder on the CPU</string>
@@ -1866,7 +1866,7 @@
     <string name="dl244_preparing">तैयारी हो रही है…</string>
     <string name="dl244_done">%1$s डाउनलोड हो गया</string>
     <string name="dl244_failed">%1$s डाउनलोड नहीं हो सका</string>
-    <string name="dl244_done_hint">IRIDIS खोलने और मॉडल पेज पर लोड करने के लिए टैप करें</string>
+    <string name="dl244_done_hint">小海兔AI खोलने और मॉडल पेज पर लोड करने के लिए टैप करें</string>
     <string name="mm245_copying">विज़न प्रोजेक्टर कॉपी हो रहा है…</string>
     <string name="mm245_attach_failed">जोड़ नहीं सका: %1$s</string>
     <string name="mm245_incomplete">%1$s पूरी तरह कॉपी नहीं हुई। फिर से कोशिश करें</string>
@@ -2227,8 +2227,8 @@
     <string name="v272_cfg_exported">सेटिंग्स एक्सपोर्ट हुईं (%1$d कैरेक्टर कार्ड)</string>
     <string name="v272_cfg_imported">%1$d सेटिंग्स और %2$d कैरेक्टर कार्ड इम्पोर्ट हुए, %3$d छोड़े गए</string>
     <string name="v272_cfg_failed">इम्पोर्ट विफल: %1$s</string>
-    <string name="v272_cfg_bad">यह IRIDIS सेटिंग्स फ़ाइल नहीं है</string>
-    <string name="v272_cfg_confirm">IRIDIS %1$s (%2$s) से, %3$d कैरेक्टर कार्ड। इम्पोर्ट करने से वर्तमान सेटिंग्स बदल जाएँगी और समान नाम वाले कार्ड बदल दिए जाएँगे।</string>
+    <string name="v272_cfg_bad">यह 小海兔AI सेटिंग्स फ़ाइल नहीं है</string>
+    <string name="v272_cfg_confirm">小海兔AI %1$s (%2$s) से, %3$d कैरेक्टर कार्ड। इम्पोर्ट करने से वर्तमान सेटिंग्स बदल जाएँगी और समान नाम वाले कार्ड बदल दिए जाएँगे।</string>
     <string name="v272_kb_truncated">केवल पहले %1$d0k अक्षर · %2$d खंड</string>
     <string name="v272_kb_toolarge">%1$d फ़ाइलें आकार सीमा से बड़ी हैं, इंडेक्स नहीं हुईं: %2$s</string>
     <string name="v272_kb_skip_title">कुछ फ़ाइलें इम्पोर्ट नहीं हुईं</string>
@@ -2268,7 +2268,7 @@
     <string name="v30_pk_image_tags">AI प्रॉम्प्ट विस्तार (टैग)</string>
     <string name="v30_pk_screen">फ़्लोटिंग · स्क्रीन पढ़ें</string>
     <string name="v30_pk_ask">फ़्लोटिंग · AI से पूछें</string>
-    <string name="v30_widget_label">IRIDIS शॉर्टकट</string>
+    <string name="v30_widget_label">小海兔AI शॉर्टकट</string>
     <string name="v30_w_chat">नई चैट</string>
     <string name="v30_w_voice">आवाज़</string>
     <string name="v30_w_image">चित्र</string>
@@ -2287,7 +2287,7 @@
     <string name="v30_fl_ask">AI से पूछें</string>
     <string name="v30_fl_interpret_tip">शुरू दबाएँ और बोलें; हर वाक्य अनुवाद होगा।</string>
     <string name="v30_fl_screen_tip">पेज पर जाएँ, फिर शुरू दबाएँ।</string>
-    <string name="v30_fl_need_a11y">पहले सेटिंग › सुलभता में IRIDIS चालू करें।</string>
+    <string name="v30_fl_need_a11y">पहले सेटिंग › सुलभता में 小海兔AI चालू करें।</string>
     <string name="v30_fl_need_mic">माइक अनुमति चाहिए: ऐप में एक बार आवाज़ इस्तेमाल करें।</string>
     <string name="v30_fl_listening">सुन रहा है…</string>
     <string name="v30_fl_reading">स्क्रीन पढ़ रहा है…</string>
@@ -2342,7 +2342,7 @@
     <string name="v31_pq_normal">रिंग मोड चालू</string>
     <string name="v31_pq_perm">अनुमति चाहिए — सेटिंग्स खोली गईं</string>
     <string name="v31_pq_fail">नहीं हुआ: %1$s</string>
-    <string name="v31_fl_app">IRIDIS खोलें</string>
+    <string name="v31_fl_app">小海兔AI खोलें</string>
     <string name="v31_is_saved">डिवाइस पर सहेजा गया</string>
     <string name="v31_is_gen">बन रहा है</string>
     <string name="v31_fl_tr_screen">स्क्रीन अनुवाद</string>
@@ -2496,10 +2496,10 @@
     <string name="v316_contribute">योगदान करें</string>
     <string name="v316_contribute_sub">Issue और Pull Request का स्वागत है; पहले योगदान गाइड पढ़ें</string>
     <string name="v316_official">आधिकारिक डाउनलोड</string>
-    <string name="v316_official_sub">IRIDIS का आधिकारिक ऐप सिर्फ़ GitHub Releases और QQ ग्रुप में मुफ़्त मिलता है। अगर आपने कहीं और इसके लिए भुगतान किया है, तो वह हमारी ओर से नहीं है; रिफ़ंड मांगें।</string>
+    <string name="v316_official_sub">小海兔AI का आधिकारिक ऐप सिर्फ़ GitHub Releases और QQ ग्रुप में मुफ़्त मिलता है। अगर आपने कहीं और इसके लिए भुगतान किया है, तो वह हमारी ओर से नहीं है; रिफ़ंड मांगें।</string>
     <string name="v316_tour_layout_t">होम लेआउट</string>
     <string name="v316_tour_layout_b">ऊपर की बार और इनपुट के बटन खींचकर अपनी पसंद की जगह रखें।</string>
-    <string name="b316_n1">IRIDIS के बारे में नया «लेखक और समुदाय» भाग: लेखक, GitHub सोर्स, QQ ग्रुप (QR कोड के लिए टैप करें या नंबर कॉपी करें), योगदान कैसे करें, और आधिकारिक डाउनलोड कहाँ मिलते हैं।</string>
+    <string name="b316_n1">小海兔AI के बारे में नया «लेखक और समुदाय» भाग: लेखक, GitHub सोर्स, QQ ग्रुप (QR कोड के लिए टैप करें या नंबर कॉपी करें), योगदान कैसे करें, और आधिकारिक डाउनलोड कहाँ मिलते हैं।</string>
     <string name="b316_n2">गाइडेड टूर अब साइडबार में AI टूलबॉक्स दिखाता है और होम लेआउट का नया चरण जोड़ता है।</string>
     <string name="v316_kvdisk_sub">नई चैट जल्दी शुरू</string>
     <string name="v316_autothreads_sub">सबसे तेज़ थ्रेड संख्या अपने-आप खोजे</string>

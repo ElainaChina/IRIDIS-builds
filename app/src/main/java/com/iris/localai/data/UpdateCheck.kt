@@ -15,8 +15,8 @@ import java.net.URL
  * 解析与比较是纯函数（V330Test）；[fetch] 只做一次短超时的 HTTPS 请求，不带任何用户数据。
  */
 object UpdateCheck {
-    const val API = "https://api.github.com/repos/WWRJ3321/IRIDIS/releases/latest"
-    const val RELEASES = "https://github.com/WWRJ3321/IRIDIS/releases"
+    const val API = "https://api.github.com/repos/ElainaChina/IRIDIS-builds/releases/latest"
+    const val RELEASES = "https://github.com/ElainaChina/IRIDIS-builds/releases"
     const val TIMEOUT_MS = 8_000
     /** 自动检查最多每 24 小时一次。 */
     const val AUTO_INTERVAL_MS = 24L * 60 * 60 * 1000
@@ -89,7 +89,7 @@ object UpdateCheck {
                 connectTimeout = TIMEOUT_MS; readTimeout = TIMEOUT_MS
                 instanceFollowRedirects = true
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "IRIDIS-UpdateCheck/${normalize(localVersion)}")
+                setRequestProperty("User-Agent", "XiaoHaiTuAI-UpdateCheck/${normalize(localVersion)}")
             }
             try {
                 if (c.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${c.responseCode}")

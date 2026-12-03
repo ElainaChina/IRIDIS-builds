@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 2.3.1 多语言界面: generated from /workspace/work/i18n (gen.py); keys are area_md5(简中)[:6] -->
 <resources>
-    <string name="app_name" translatable="false">IRIDIS</string>
+    <string name="app_name" translatable="false">小海兔AI</string>
     <string name="api_channel_name">本地 API 服务</string>
-    <string name="api_notification_title">IRIDIS API 服务运行中</string>
+    <string name="api_notification_title">小海兔AI API 服务运行中</string>
     <string name="api_notification_text">OpenAI 兼容接口 · 端口 %1$d</string>
     <string name="api_stop">停止</string>
-    <string name="gui_a11y_label">IRIDIS GUI</string>
-    <string name="gui_a11y_desc">让 IRIDIS 的 GUI 智能体在你发起任务时查看屏幕（截图和界面元素）并代你点击、滑动、输入。只在任务运行时操作，悬浮条可随时停止；支付、发送、删除等操作会先问你。画面只交给本机模型处理，不上传。悬浮窗的识屏和屏幕翻译也用它读取屏幕文字。</string>
+    <string name="gui_a11y_label">小海兔AI GUI</string>
+    <string name="gui_a11y_desc">让 小海兔AI 的 GUI 智能体在你发起任务时查看屏幕（截图和界面元素）并代你点击、滑动、输入。只在任务运行时操作，悬浮条可随时停止；支付、发送、删除等操作会先问你。画面只交给本机模型处理，不上传。悬浮窗的识屏和屏幕翻译也用它读取屏幕文字。</string>
     <string name="lang_system">跟随系统</string>
     <string name="lang_code">zh-CN</string>
     <string name="kb232_meter">知识库 %1$s tok</string>
@@ -96,7 +96,7 @@
     <string name="kb251_embed_not_downloaded">未下载</string>
     <string name="kb252_embed_qwen_q4">知识库语义检索，中文更准，Q4 更省内存</string>
     <string name="kb252_embed_gemma_q4">知识库语义检索，体积最小，Q4 更省内存</string>
-    <string name="ws233_loc_downloads">下载/IRIDIS</string>
+    <string name="ws233_loc_downloads">下载/小海兔AI</string>
     <string name="ws233_loc_private">应用私有</string>
     <string name="ws233_loc_custom">自定义</string>
     <string name="ws233_custom_row">自定义位置…</string>
@@ -106,7 +106,7 @@
     <string name="ws233_p_outside">文件夹不在手机存储或 SD 卡上</string>
     <string name="ws233_p_root">不能直接用存储根目录，请选一个子文件夹</string>
     <string name="ws233_p_android">不能用 Android 系统文件夹</string>
-    <string name="ws233_p_reserved">这是 IRIDIS 的模型/知识库等资源文件夹</string>
+    <string name="ws233_p_reserved">这是 小海兔AI 的模型/知识库等资源文件夹</string>
     <string name="ws233_p_write">文件夹不存在或无法写入</string>
     <string name="ws233_fallback">，智能体工作区暂时改用默认位置</string>
     <string name="ws233_pick_title">选择工作区文件夹</string>
@@ -122,7 +122,7 @@
     <string name="mm235_badge">视觉</string>
     <string name="mm235_later">以后</string>
     <string name="mm235_offer">已导入 %1$s。如果是视觉模型，可挂载配套的 mmproj 文件。</string>
-    <string name="ui_271348">上次 IRIDIS 意外退出了</string>
+    <string name="ui_271348">上次 小海兔AI 意外退出了</string>
     <string name="ui_79d3ab">复制</string>
     <string name="ui_b15d91">关闭</string>
     <string name="ui_406ea7">复制下面的信息发给开发者，可以更快定位问题。</string>
@@ -165,8 +165,8 @@
     <string name="chat_035516">模型与加载</string>
     <string name="chat_859362">对话</string>
     <string name="chat_72fbb9">智能体</string>
-    <string name="chat_6f6822">给 IRIDIS 发送消息</string>
-    <string name="chat_db0873">交给 IRIDIS 智能体（可调用工具）</string>
+    <string name="chat_6f6822">给 小海兔AI 发送消息</string>
+    <string name="chat_db0873">交给 小海兔AI 智能体（可调用工具）</string>
     <string name="chat_21d68b">思考</string>
     <string name="chat_e3d835">当前模型不支持思考，换一个支持思考的模型后可开启</string>
     <string name="chat_c8bcad">正在聆听，松开结束，上滑取消</string>
@@ -429,7 +429,7 @@
     <string name="settings_5b7998">存储空间</string>
     <string name="settings_12ecbe">删除全部对话</string>
     <string name="settings_78944f">关于与调试</string>
-    <string name="settings_699379">关于 IRIDIS</string>
+    <string name="settings_699379">关于 小海兔AI</string>
     <string name="settings_e45c28">导出上次崩溃日志</string>
     <string name="settings_0b6cea">正在收集…</string>
     <string name="settings_dec892">：</string>
@@ -541,7 +541,7 @@
     <string name="settings_2a0f92">测当前模型速度，约 1 分钟</string>
     <string name="settings_81d9f5">关于</string>
     <string name="settings_50322d">本应用许可证 · Apache-2.0</string>
-    <string name="settings_521717">IRIDIS 源码以 Apache License 2.0 开源</string>
+    <string name="settings_521717">小海兔AI 源码以 Apache License 2.0 开源</string>
     <string name="settings_4236d8">许可证全文</string>
     <string name="settings_48b9fe">查看各第三方组件的许可证原文</string>
     <string name="settings_843d86">开源组件</string>
@@ -641,7 +641,7 @@
     <string name="agent_71a0cc">无响应</string>
     <string name="imagegen_fd6e80">正常</string>
     <string name="imagegen_acd5cb">失败</string>
-    <string name="files_a0b599">路径不在 IRIDIS 内</string>
+    <string name="files_a0b599">路径不在 小海兔AI 内</string>
     <string name="agent_7ad823">联网搜索</string>
     <string name="agent_a31d9b">SearXNG 地址，如 https://searx.example.org</string>
     <string name="agent_add6ac">谷歌、必应在内置浏览器里搜，遇到人机验证在浏览器页完成一次；失败时自动改用必应接口。新闻直接查必应新闻。</string>
@@ -657,7 +657,7 @@
     <string name="agent_9344b8">导出备份</string>
     <string name="agent_3febe2">对话、记忆、技能、模型配置和设置（不含模型与语音包）</string>
     <string name="agent_90c045">导入备份</string>
-    <string name="agent_9023e9">会替换现在的对话和设置，完成后 IRIDIS 自动重启</string>
+    <string name="agent_9023e9">会替换现在的对话和设置，完成后 小海兔AI 自动重启</string>
     <string name="agent_609e15">导出日志</string>
     <string name="agent_ad19c0">本次运行的日志，反馈问题时附上</string>
     <string name="agent_b08bb8">选择保存位置</string>
@@ -670,7 +670,7 @@
     <string name="agent_5afd82">导入失败：%1$s</string>
     <string name="agent_c2a42c">版本：%1$s\n日期：%2$s\n文件数：%3$s</string>
     <string name="agent_05df6c">\n包含 API 密钥</string>
-    <string name="agent_f7cd9b">\n\n现在的对话、记忆和设置会被备份里的内容替换，导入完成后 IRIDIS 会自动重启。</string>
+    <string name="agent_f7cd9b">\n\n现在的对话、记忆和设置会被备份里的内容替换，导入完成后 小海兔AI 会自动重启。</string>
     <string name="agent_c48c91">自定义技能放在 %1$s/&lt;名字&gt;/SKILL.md</string>
     <string name="agent_0062b5">（只读）</string>
     <string name="agent_82dbde">多步任务先列步骤，你确认后再执行</string>
@@ -682,7 +682,7 @@
     <string name="agent_82e503">工具与权限</string>
     <string name="agent_3c92e3">智能体只能访问这个工作区；修改前自动备份，可撤销最近 20 步。</string>
     <string name="agent_c637d6">工作区位置</string>
-    <string name="agent_6b1d8b">默认在「下载/IRIDIS/workspace」，文件管理器可见；切换位置不会搬动已有文件。</string>
+    <string name="agent_6b1d8b">默认在「下载/小海兔AI/workspace」，文件管理器可见；切换位置不会搬动已有文件。</string>
     <string name="agent_4365e4">授权访问这个文件夹（备选）</string>
     <string name="agent_51ab4f">授权 Download/IRIDIS 一次，智能体才能读写你放进 workspace 的文件；已开「全部文件访问」时不需要。</string>
     <string name="agent_107ee5">已授权：智能体可读写你放进去的文件</string>
@@ -754,9 +754,9 @@
     <string name="agent_b2740e">GUI 智能体（实验）</string>
     <string name="agent_0413be">已开启 · 可以查看屏幕并代你点击、滑动、输入</string>
     <string name="agent_96cd4a">已在系统设置里开启，正在连接…</string>
-    <string name="agent_2696c0">未开启 · 点按去 系统设置 › 无障碍 › 已下载的应用 › IRIDIS GUI 开启</string>
+    <string name="agent_2696c0">未开启 · 点按去 系统设置 › 无障碍 › 已下载的应用 › 小海兔AI GUI 开启</string>
     <string name="agent_fd59e1">系统提示「受限设置」时：点按这里打开应用信息，右上角 ⋮ › 允许受限制的设置，再回去开启</string>
-    <string name="agent_76907b">清后台会让系统关掉无障碍：在最近任务里把 IRIDIS 加锁，省电策略设为无限制。</string>
+    <string name="agent_76907b">清后台会让系统关掉无障碍：在最近任务里把 小海兔AI 加锁，省电策略设为无限制。</string>
     <string name="agent_b1aa64">看屏幕 → 思考 → 操作。需要能识图的本地模型（如 Qwen3-VL、MAI-UI、AutoGLM-Phone）。运行时可随时在顶部悬浮条停止；支付、发送、删除前会先问你。</string>
     <string name="agent_6279dc">无障碍服务</string>
     <string name="agent_281ed1">允许受限制的设置</string>
@@ -775,7 +775,7 @@
     <string name="agent_5e213d">去开启</string>
     <string name="agent_0415c4">受限设置</string>
     <string name="agent_946fdd">需要识图模型</string>
-    <string name="agent_ca727f">操控手机要用到「IRIDIS GUI」无障碍服务。\n点「去开启」：系统设置 › 无障碍 › 已下载的应用 › IRIDIS GUI › 开启。\n如果提示「受限设置」，点「受限设置」打开应用信息，右上角 ⋮ › 允许受限制的设置，再回去开启。开好后在聊天里再说一次。\n</string>
+    <string name="agent_ca727f">操控手机要用到「小海兔AI GUI」无障碍服务。\n点「去开启」：系统设置 › 无障碍 › 已下载的应用 › 小海兔AI GUI › 开启。\n如果提示「受限设置」，点「受限设置」打开应用信息，右上角 ⋮ › 允许受限制的设置，再回去开启。开好后在聊天里再说一次。\n</string>
     <string name="agent_88f86e">操控手机需要能读图的模型看屏幕。请加载一个识图模型（如 Qwen3-VL MNN），再说一次。</string>
     <string name="agent_7e4333">知识库</string>
     <string name="agent_bc270f">引用知识库</string>
@@ -880,7 +880,7 @@
     <string name="agent_678b16">计划 %1$s/%2$s</string>
     <string name="agent_ed1da1">清除计划</string>
     <string name="agent_edb1e1">智能体使用的内置浏览器；可在这里查看或手动登录</string>
-    <string name="agent_fc83b5">智能体使用这个浏览器，登录信息只存在 IRIDIS 里。需要登录的网站可先在这里登录。</string>
+    <string name="agent_fc83b5">智能体使用这个浏览器，登录信息只存在 小海兔AI 里。需要登录的网站可先在这里登录。</string>
     <string name="agent_5094c1">后退</string>
     <string name="agent_efd030">输入网址或搜索</string>
     <string name="chat_d9eb6f">「</string>
@@ -956,8 +956,8 @@
     <string name="files_9f2ce6">其他应用打开</string>
     <string name="files_096449">视图</string>
     <string name="files_8a8b89">系统</string>
-    <string name="files_b1e01a">未开启 · 只能看到 IRIDIS 自己创建的文件。点按去系统设置开启，才能看到你放进 下载/IRIDIS 的模型和文件</string>
-    <string name="files_28bcd7">找不到 下载/IRIDIS</string>
+    <string name="files_b1e01a">未开启 · 只能看到 小海兔AI 自己创建的文件。点按去系统设置开启，才能看到你放进 下载/小海兔AI 的模型和文件</string>
+    <string name="files_28bcd7">找不到 下载/小海兔AI</string>
     <string name="files_536c9d">外部存储不可用，或文件夹还没有创建 / 无法读取</string>
     <string name="files_c360e9">排序</string>
     <string name="files_9ca853">文件夹里的 %1$s 项也会删除。</string>
@@ -1192,7 +1192,7 @@
     <string name="settings_99db9d">请先加载一个模型</string>
     <string name="settings_7a658c">没有可用的系统 TTS 引擎</string>
     <string name="settings_87feec">请先下载并选用一个朗读模型</string>
-    <string name="settings_48574b">你好，我是 IRIDIS，一个完全运行在你手机上的智能助手。</string>
+    <string name="settings_48574b">你好，我是 小海兔AI，一个完全运行在你手机上的智能助手。</string>
     <string name="settings_4f2890">试听失败：%1$s</string>
     <string name="settings_fd2ddd">录音失败：%1$s</string>
     <string name="settings_c34bda">正在读取音频…</string>
@@ -1306,7 +1306,7 @@
     <string name="settings_dc251b">清理未完成的下载（%1$s）</string>
     <string name="settings_8d4d33">\u0020· %1$s 个文件</string>
     <string name="settings_00ff10">正在计算…</string>
-    <string name="settings_e433ac">IRIDIS 共占用</string>
+    <string name="settings_e433ac">小海兔AI 共占用</string>
     <string name="settings_080d83">\u0020· 手机剩余 %1$s</string>
     <string name="settings_03e3be">\u0020· 正在更新…</string>
     <string name="settings_5005da">删除全部聊天记录？</string>
@@ -1319,7 +1319,7 @@
     <string name="settings_a64c10">在 %1$s，不计入应用占用</string>
     <string name="settings_027203">把模型移到下载目录</string>
     <string name="settings_5b633a">正在移动模型…</string>
-    <string name="settings_506943">现在存在 App 里，卸载会一起删除。改存后放在 下载/IRIDIS，重装也不会丢</string>
+    <string name="settings_506943">现在存在 App 里，卸载会一起删除。改存后放在 下载/小海兔AI，重装也不会丢</string>
     <string name="settings_f08a87">各档位的线程、核心和优先级，默认按本机芯片设置。</string>
     <string name="settings_6fc6f4">CPU 后端：档位决定推理线程数、核心与优先级</string>
     <string name="settings_7588ab">（当前）</string>
@@ -1479,7 +1479,7 @@
     <string name="data_a69177">找不到仓库 %1$s</string>
     <string name="data_65e200">下载失败</string>
     <string name="data_b25c4c">\u0020下载失败：</string>
-    <string name="data_6a6291">这个仓库需要登录或申请访问权限，IRIDIS 暂不支持下载。请换一个仓库（例如 unsloth、bartowski、lmstudio-community 的同名模型）</string>
+    <string name="data_6a6291">这个仓库需要登录或申请访问权限，小海兔AI 暂不支持下载。请换一个仓库（例如 unsloth、bartowski、lmstudio-community 的同名模型）</string>
     <string name="data_3e6ca1">自动（推荐）</string>
     <string name="data_01529c">魔搭 ModelScope</string>
     <string name="data_662005">魔搭</string>
@@ -1575,7 +1575,7 @@
     <string name="voice_077027">%1$s 校验失败，请重试下载</string>
     <string name="agent_2b9315">模型 %1$s 秒还没开始输出（看图太慢或卡住），已停止。可换更小的识图模型，或导出日志给我看</string>
     <string name="agent_5efc4f">模型 %1$s 秒没写完一步，已停止</string>
-    <string name="agent_13f110">先在 系统设置 › 无障碍 里开启「IRIDIS GUI」</string>
+    <string name="agent_13f110">先在 系统设置 › 无障碍 里开启「小海兔AI GUI」</string>
     <string name="agent_f3f28a">先加载一个能识图的模型</string>
     <string name="agent_b50199">当前模型不能识图：GUI 智能体需要视觉模型（如 Qwen3-VL、MAI-UI、AutoGLM-Phone）</string>
     <string name="agent_c9e2c3">正在运行</string>
@@ -1606,7 +1606,7 @@
     <string name="util_71f3e3">聊天记录</string>
     <string name="util_f12faf">缓存与日志</string>
     <string name="util_0d98c7">其他</string>
-    <string name="util_45d2eb">未完成的导入与其他文件（下载/IRIDIS）</string>
+    <string name="util_45d2eb">未完成的导入与其他文件（下载/小海兔AI）</string>
     <string name="util_1a637f">已删除模型留下的缓存</string>
     <string name="util_237874">GGUF GPU 内核缓存</string>
     <string name="util_e55c25">NPU 运行库</string>
@@ -1695,9 +1695,9 @@
     <string name="files_6fc1e3">名称不能包含 / \\ : * ? \" &lt; &gt; | 等字符</string>
     <string name="files_1946a5">名称不能是 . 或 ..，也不能以 . 开头</string>
     <string name="files_d36ec9">已有同名文件或文件夹</string>
-    <string name="files_ca25a3">这是 IRIDIS 的系统文件夹名，不能使用</string>
-    <string name="files_fc1127">这是语音模型目录里的文件，改名或删除后 IRIDIS 可能找不到这个语音包。</string>
-    <string name="files_067a54">这是模型目录里的文件，改名或删除后 IRIDIS 可能找不到这个模型。</string>
+    <string name="files_ca25a3">这是 小海兔AI 的系统文件夹名，不能使用</string>
+    <string name="files_fc1127">这是语音模型目录里的文件，改名或删除后 小海兔AI 可能找不到这个语音包。</string>
+    <string name="files_067a54">这是模型目录里的文件，改名或删除后 小海兔AI 可能找不到这个模型。</string>
     <string name="files_68105f">新建失败（可能没有写入权限）</string>
     <string name="files_d45d7f">名称未改变</string>
     <string name="files_d3df5a">重命名失败（可能没有写入权限）</string>
@@ -1753,7 +1753,7 @@
     <string name="imagegen_8812a7">可用内存不足（需 %1$sMB，当前 %2$sMB）</string>
     <string name="imagegen_0a60ac">是</string>
     <string name="imagegen_c9744f">否</string>
-    <string name="imagegen_04ac56">【IRIDIS 图像生成自检】</string>
+    <string name="imagegen_04ac56">【小海兔AI 图像生成自检】</string>
     <string name="imagegen_60f471">芯片：%1$s</string>
     <string name="imagegen_7777a5">QNN 运行库：%1$s</string>
     <string name="imagegen_c2180a">QNN 后端：%1$s</string>
@@ -1776,14 +1776,14 @@
     <string name="data_b8949d">%1$s 年</string>
     <string name="util_20dce2">工具</string>
     <string name="util_10f88b">备份清单损坏</string>
-    <string name="util_4cb4dd">不是 IRIDIS 备份文件</string>
+    <string name="util_4cb4dd">不是 小海兔AI 备份文件</string>
     <string name="util_bfb93b">备份格式无效</string>
-    <string name="util_c7042d">备份来自更新版本的 IRIDIS（格式 %1$s），请先升级 App</string>
-    <string name="util_584fd2">不是 IRIDIS / IRIS 备份文件</string>
+    <string name="util_c7042d">备份来自更新版本的 小海兔AI（格式 %1$s），请先升级 App</string>
+    <string name="util_584fd2">不是 小海兔AI / IRIS 备份文件</string>
     <string name="engine_35156c">建议：这个模型在 CPU 上加载更快（可选）</string>
     <string name="engine_52746f">改用 CPU</string>
     <string name="engine_fc5278">%1$s：手机剩余空间约 %2$s，GPU 编译缓存需要约 %3$s，可能写不下，每次加载都要重新编译。清理空间后再加载会快很多。</string>
-    <string name="engine_b8f9e9">上次 GPU 加载没有完成（App 被关闭或被系统冻结），这次需要重新编译。加载期间请让 IRIDIS 保持运行，完成后再加载会快很多。</string>
+    <string name="engine_b8f9e9">上次 GPU 加载没有完成（App 被关闭或被系统冻结），这次需要重新编译。加载期间请让 小海兔AI 保持运行，完成后再加载会快很多。</string>
     <string name="engine_496c6c">GPU（OpenCL）加载卡住，已改用 CPU。可在模型设置里重试 GPU</string>
     <string name="engine_65bbe5">OpenCL %1$ss 无进展 · 进度 %2$s</string>
     <string name="engine_e222fc">已取消加载。底层加载这一步无法中途打断，结束后会立即释放内存；期间再加载会排队等待。</string>
@@ -1817,7 +1817,7 @@
     <string name="geniex241_loadfail">AI Hub 包加载失败，多为 QAIRT 版本或芯片不匹配：请下载对应本机芯片、用 QAIRT ≤ %1$s 编译的包</string>
     <string name="geniex241_oldrt">已安装的是旧版 GenieX 运行库（%1$s），新版需要 %2$s（QAIRT %3$s），请重新下载</string>
     <string name="geniex241_arch">这个 QAIRT 包是为 %1$s（Hexagon V%2$d）编译的，本机是 %3$s（Hexagon V%4$d），NPU 无法加载。请在 AI Hub 选择本机芯片重新下载</string>
-    <string name="geniex241_qairt">这个 QAIRT 包用 QAIRT %1$s 编译，高于 IRIDIS 自带 GenieX 运行库的 QAIRT %2$s，无法加载。请改用 QAIRT ≤ %2$s 编译的包</string>
+    <string name="geniex241_qairt">这个 QAIRT 包用 QAIRT %1$s 编译，高于 小海兔AI 自带 GenieX 运行库的 QAIRT %2$s，无法加载。请改用 QAIRT ≤ %2$s 编译的包</string>
     <string name="sd241_lowmem_gpu">内存偏紧：可用 %1$s GB，%2$d×%3$d 约需 %4$s GB，可能卡死。可调小尺寸，或点「改用 CPU」</string>
     <string name="sd241_lowmem_cpu">内存偏紧：可用 %1$s GB，%2$d×%3$d 约需 %4$s GB。可调小尺寸，或先清后台</string>
     <string name="sd241_on_gpu">这张图用 GPU（Vulkan）生成，文本编码在 CPU</string>
@@ -1867,7 +1867,7 @@
     <string name="dl244_preparing">正在准备…</string>
     <string name="dl244_done">%1$s 下载完成</string>
     <string name="dl244_failed">%1$s 下载失败</string>
-    <string name="dl244_done_hint">点按打开 IRIDIS，在「模型与加载」里加载使用</string>
+    <string name="dl244_done_hint">点按打开 小海兔AI，在「模型与加载」里加载使用</string>
     <string name="mm245_copying">正在复制视觉投影文件…</string>
     <string name="mm245_attach_failed">挂载失败：%1$s</string>
     <string name="mm245_incomplete">%1$s 没有完整复制，请重试</string>
@@ -2228,8 +2228,8 @@
     <string name="v272_cfg_exported">已导出设置（含 %1$d 张角色卡）</string>
     <string name="v272_cfg_imported">已导入 %1$d 项设置、%2$d 张角色卡，跳过 %3$d 项</string>
     <string name="v272_cfg_failed">导入失败：%1$s</string>
-    <string name="v272_cfg_bad">不是 IRIDIS 设置文件</string>
-    <string name="v272_cfg_confirm">来自 IRIDIS %1$s（%2$s），含 %3$d 张角色卡。导入会覆盖当前设置，同名角色卡会被替换。</string>
+    <string name="v272_cfg_bad">不是 小海兔AI 设置文件</string>
+    <string name="v272_cfg_confirm">来自 小海兔AI %1$s（%2$s），含 %3$d 张角色卡。导入会覆盖当前设置，同名角色卡会被替换。</string>
     <string name="v272_kb_truncated">只收录前 %1$d 万字 · %2$d 段</string>
     <string name="v272_kb_toolarge">%1$d 个文件超过大小上限，未收录：%2$s</string>
     <string name="v272_kb_skip_title">有文件没有导入</string>
@@ -2269,7 +2269,7 @@
     <string name="v30_pk_image_tags">AI 补全提示词（标签风格）</string>
     <string name="v30_pk_screen">悬浮窗 · 识屏</string>
     <string name="v30_pk_ask">悬浮窗 · 问 AI</string>
-    <string name="v30_widget_label">IRIDIS 快捷</string>
+    <string name="v30_widget_label">小海兔AI 快捷</string>
     <string name="v30_w_chat">新对话</string>
     <string name="v30_w_voice">语音</string>
     <string name="v30_w_image">生图</string>
@@ -2288,7 +2288,7 @@
     <string name="v30_fl_ask">问 AI</string>
     <string name="v30_fl_interpret_tip">点「开始」后对着手机说话或放声音，识别一句翻一句。</string>
     <string name="v30_fl_screen_tip">切到要看的页面，点「开始」。</string>
-    <string name="v30_fl_need_a11y">需要先在 系统设置 › 无障碍 打开 IRIDIS。</string>
+    <string name="v30_fl_need_a11y">需要先在 系统设置 › 无障碍 打开 小海兔AI。</string>
     <string name="v30_fl_need_mic">需要麦克风权限：先在 App 里用一次语音。</string>
     <string name="v30_fl_listening">正在听…</string>
     <string name="v30_fl_reading">正在读屏幕…</string>
@@ -2343,7 +2343,7 @@
     <string name="v31_pq_normal">已切到响铃</string>
     <string name="v31_pq_perm">需要先放行权限，已打开设置页</string>
     <string name="v31_pq_fail">没做成：%1$s</string>
-    <string name="v31_fl_app">打开 IRIDIS</string>
+    <string name="v31_fl_app">打开 小海兔AI</string>
     <string name="v31_is_saved">已保存到本机</string>
     <string name="v31_is_gen">本地生图中</string>
     <string name="v31_fl_tr_screen">屏幕翻译</string>
@@ -2497,10 +2497,10 @@
     <string name="v316_contribute">参与开发</string>
     <string name="v316_contribute_sub">欢迎提 Issue 和 Pull Request，先看贡献指南</string>
     <string name="v316_official">官方下载渠道</string>
-    <string name="v316_official_sub">IRIDIS 官方版只在 GitHub Releases 和 QQ 群免费发布。在其他平台花钱买到的不是官方渠道，请申请退款。</string>
+    <string name="v316_official_sub">小海兔AI 官方版只在 GitHub Releases 和 QQ 群免费发布。在其他平台花钱买到的不是官方渠道，请申请退款。</string>
     <string name="v316_tour_layout_t">主页布局</string>
     <string name="v316_tour_layout_b">顶栏和输入框的按钮可以拖动换位置。</string>
-    <string name="b316_n1">关于 IRIDIS 新增「作者与社区」：作者、GitHub 源码、QQ 群（点按显示二维码，可复制群号）、参与开发，以及官方下载渠道说明。</string>
+    <string name="b316_n1">关于 小海兔AI 新增「作者与社区」：作者、GitHub 源码、QQ 群（点按显示二维码，可复制群号）、参与开发，以及官方下载渠道说明。</string>
     <string name="b316_n2">新手引导更新：侧栏快捷入口加入 AI 工具箱，新增「主页布局」一步。</string>
     <string name="v316_kvdisk_sub">新对话首字更快</string>
     <string name="v316_autothreads_sub">自动试出最快的线程数</string>

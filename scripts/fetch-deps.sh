@@ -57,7 +57,7 @@ MNN_COMMIT="9f097c5fdd48e0cac4468d4cc53a828794d96888"
 # v2.0.0-beta release asset is gone (404). mnn.yml publishes the tar to the ci/mnn-out branch; pinned by SHA-256 below.
 # Override with MNN_URL=... (e.g. a release asset) if that branch is ever rebuilt.
 MNN_TAR_SHA256="fede068b24f8ec3059d61a590773eee30686cb381a383c88da65155e8b5acaf9"
-MNN_URL="${MNN_URL:-https://raw.githubusercontent.com/WWRJ3321/IRIDIS/ci/mnn-out/mnn-prebuilt-arm64.tar.gz}"
+MNN_URL="${MNN_URL:-https://raw.githubusercontent.com/ElainaChina/IRIDIS-builds/ci/mnn-out/mnn-prebuilt-arm64.tar.gz}"
 if [ "${1:-}" = "--build-mnn" ]; then
   NDK="${NDK:?set NDK=/path/to/android-ndk-r30}" sh scripts/build-mnn-android.sh
 else

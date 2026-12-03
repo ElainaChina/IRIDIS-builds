@@ -209,7 +209,7 @@ object ImageCatalog {
      */
     const val SD_LIB_SHA256 = "31a97a5b81e9f4f62816ebaa5662a3df6a67b2344624e2b7600913f8b78e777a"
     val SD_LIB = RemoteFile(
-        "https://raw.githubusercontent.com/WWRJ3321/IRIDIS/sdlib-3e92bf9-c/prebuilt-native/arm64-v8a/libiris_sd.so",
+        "https://raw.githubusercontent.com/ElainaChina/IRIDIS-builds/sdlib-3e92bf9-c/prebuilt-native/arm64-v8a/libiris_sd.so",
         70_848_104L, "$SHARED_DIR/libiris_sd-3e92bf9-c.so",
     )
 
@@ -263,7 +263,7 @@ object ImageCatalog {
      */
     const val SDQ_TAG = "sdqlib-854c9d1"
     data class SdqLib(val name: String, val size: Long, val sha256: String) {
-        val file: RemoteFile get() = RemoteFile("https://raw.githubusercontent.com/WWRJ3321/IRIDIS/$SDQ_TAG/prebuilt-assets/sdq/$name", size, "$SHARED_DIR/sdq-854c9d1/$name")
+        val file: RemoteFile get() = RemoteFile("https://raw.githubusercontent.com/ElainaChina/IRIDIS-builds/$SDQ_TAG/prebuilt-assets/sdq/$name", size, "$SHARED_DIR/sdq-854c9d1/$name")
     }
     val SDQ_LIBS: List<SdqLib> = listOf(
         SdqLib("libiris_sdq.so", SDQ_JNI_SIZE, SDQ_JNI_SHA),

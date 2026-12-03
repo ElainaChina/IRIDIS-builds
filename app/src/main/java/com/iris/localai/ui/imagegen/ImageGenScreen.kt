@@ -125,7 +125,7 @@ fun ImageGenScreen(onBack: () -> Unit, onSendToChat: (String) -> Unit, vm: Image
     // copy the recent sd.cpp log (for a frozen / failed image) to the clipboard.
     fun copySdLog() = logScope.launch {
         val text = vm.sdLog()
-        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS sd log", text))
+        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("小海兔AI sd log", text))
         toast("已复制生图日志，可直接发给开发者")
     }
     var deleting by remember { mutableStateOf<ImageModel?>(null) }

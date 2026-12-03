@@ -236,7 +236,7 @@ object LiveUpdate {
     fun supported(sdk: Int): Boolean = sdk >= MIN_SDK
 
     /** 2.4.x/2.5.0: conversation name (promotion requires a title); fallback app name. 2.5.0-beta9: the title is the state (GenerationText.liveTitle); kept for callers/tests. */
-    fun title(conversation: String?): String = conversation?.trim()?.takeIf { it.isNotEmpty() }?.take(40) ?: "IRIDIS"
+    fun title(conversation: String?): String = conversation?.trim()?.takeIf { it.isNotEmpty() }?.take(40) ?: "小海兔AI"
 
     /** Short status-bar chip text (Notification.Builder#setShortCriticalText, API 36). */
     @androidx.annotation.RequiresApi(36)

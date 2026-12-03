@@ -48,7 +48,7 @@ class V250Test {
     @Test fun liveUpdateOnlyOnApi36() {
         assertFalse(LiveUpdate.supported(35)); assertTrue(LiveUpdate.supported(36)); assertTrue(LiveUpdate.supported(37))
         assertEquals("android.requestPromotedOngoing", LiveUpdate.EXTRA_REQUEST_PROMOTED_ONGOING)
-        assertEquals("IRIDIS", LiveUpdate.title("  "))
+        assertEquals("小海兔AI", LiveUpdate.title("  "))
         assertEquals("周报", LiveUpdate.title("周报"))
         assertEquals(40, LiveUpdate.title("长".repeat(80)).length)
     }
