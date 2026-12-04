@@ -169,7 +169,7 @@ object BallRender {
 
     /** HSV → ARGB Long（alpha=FF）。 */
     fun hsvToColor(h: Float, s: Float, v: Float): Long =
-        (android.graphics.Color.HSVToColor(floatArrayOf(h.mod(360f), s.coerceIn(0f, 1f), v.coerceIn(0f, 1f))) and 0xFFFFFFFFL)
+        android.graphics.Color.HSVToColor(floatArrayOf(h.mod(360f), s.coerceIn(0f, 1f), v.coerceIn(0f, 1f))).toLong() and 0xFFFFFFFFL
 
     /** ARGB Int → HSL（h 0..360，s/l 0..100）。 */
     fun rgbToHsl(rgb: Int): Triple<Int, Int, Int> {
