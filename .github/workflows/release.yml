@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - name: Gradle download retry (mitigate Maven 429)
-        run: printf 'systemProp.org.gradle.internal.repository.max.retries=5\n' >> ~/.gradle/gradle.properties
+        run: mkdir -p ~/.gradle && printf 'systemProp.org.gradle.internal.repository.max.retries=5\n' >> ~/.gradle/gradle.properties
       - name: Install SDK components
         # 预编译原生库模式（-Piris.prebuiltNative）跳过 CMake，无需 NDK
         run: |

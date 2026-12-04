@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - name: Gradle download retry (mitigate Maven 429)
-        run: printf 'systemProp.org.gradle.internal.repository.max.retries=5\n' >> ~/.gradle/gradle.properties
+        run: mkdir -p ~/.gradle && printf 'systemProp.org.gradle.internal.repository.max.retries=5\n' >> ~/.gradle/gradle.properties
       - name: Install SDK components
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
