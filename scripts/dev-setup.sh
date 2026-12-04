@@ -2,7 +2,8 @@
 # 本地编译门禁一键安装（沙箱重置后重跑即可）
 # 用法: bash scripts/dev-setup.sh（脚本幂等，中断后直接重跑续上）
 set -e
-SDK=${ANDROID_SDK_ROOT:-$HOME/android-sdk}
+# SDK 必须放 /workspace：$HOME 下非隐藏文件会被沙箱回收（见文档 §4 坑 20）
+SDK=${ANDROID_SDK_ROOT:-/workspace/android-sdk}
 CMDLINE="commandlinetools-linux-11076708_latest.zip"
 
 # 项目 Gradle 8.11.1 / AGP 8.7.3 要求 JDK 17（沙箱默认 25 不受支持）
@@ -14,9 +15,10 @@ fi
 
 echo "==> 1/4 下载 Android cmdline-tools (~150MB)"
 mkdir -p "$SDK/cmdline-tools"
-[ -f "/tmp/$CMDLINE" ] || curl -fsSL -o "/tmp/$CMDLINE" \
+[ -f "$SDK/$CMDLINE" ] || curl -fsSL -o "$SDK/$CMDLINE" \
   "https://dl.google.com/android/repository/$CMDLINE"
-unzip -qo "/tmp/$CMDLINE" -d "$SDK/cmdline-tools"
+unzip -qo "$SDK/$CMDLINE" -d "$SDK/cmdline-tools"
+rm -f "$SDK/$CMDLINE"
 [ -d "$SDK/cmdline-tools/latest" ] || mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
 
 echo "==> 2/4 安装 platform 36（compileSdk=36）+ build-tools（接受许可）"
@@ -25,7 +27,8 @@ yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || t
 
 echo "==> 3/4 写入 local.properties"
 cd "$(dirname "$0")/.."
-grep -q "sdk.dir" local.properties 2>/dev/null || echo "sdk.dir=$SDK" >> local.properties
+sed -i 's|^sdk.dir=.*|sdk.dir='"$SDK"'|' local.properties 2>/dev/null || echo "sdk.dir=$SDK" >> local.properties
+grep -q "sdk.dir" local.properties || echo "sdk.dir=$SDK" >> local.properties
 
 echo "==> 4/4 预热依赖并验证编译（首次 10-20 分钟，之后增量秒~分钟级）"
 sh scripts/fetch-deps.sh
