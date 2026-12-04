@@ -33,10 +33,13 @@ grep -q "sdk.dir" local.properties || echo "sdk.dir=$SDK" >> local.properties
 echo "==> 4/4 预热依赖并验证编译（首次 10-20 分钟，之后增量秒~分钟级）"
 sh scripts/fetch-deps.sh
 mkdir -p "$HOME/.gradle"
+# 沙箱仅 3GB 内存：Kotlin 编译是内存大户，须给 Kotlin daemon 1400m、Gradle daemon 1024m
+# （768m 会报 Not enough memory，4g 会 GC 抖动/OOM；见文档 §4 坑 21/24）
 grep -q "org.gradle.caching" "$HOME/.gradle/gradle.properties" 2>/dev/null || cat >> "$HOME/.gradle/gradle.properties" <<'EOF'
 org.gradle.caching=true
-org.gradle.parallel=true
-org.gradle.jvmargs=-Xmx4g
+org.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=512m
+org.gradle.workers.max=2
+kotlin.daemon.jvmargs=-Xmx1400m
 systemProp.org.gradle.internal.repository.max.retries=5
 EOF
 
