@@ -23,7 +23,8 @@ import kotlin.math.roundToInt
 /**
  * 悬浮球渲染（v325）：悬浮窗自绘 View 与设置面板实时预览共用这一份实现。
  * 三层 = 背景圆 → 身体描边蒙版 → 眼睛蒙版；每层按 [BallColorSpec] 填纯色或渐变。
- * 蒙版是白色 alpha PNG（由原 ic_iris_mark.webp 拆分），渐变着色用 DST_IN，
+ * 蒙版是白色 alpha PNG（由小海兔 Logo 原图按颜色拆分：中性暗色→身体、青色→眼睛，
+ * 描边核心按最暗值归一化到不透明），渐变着色用 DST_IN，
  * 保留原图全部细节（顶部双耳、描边左下缺口、柔和边缘）。
  */
 object BallRender {

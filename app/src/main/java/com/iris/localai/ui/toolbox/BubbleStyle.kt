@@ -154,9 +154,11 @@ fun BubbleCropDialog(src: Bitmap, onDone: (String?) -> Unit) {
 /**
  * 系统相册图 → 解码为软件位图（ImageDecoder 自动应用 EXIF 旋转，兼容 HEIC 等；限制到 ≤2048px
  * 避免 OOM；ALLOCATOR_SOFTWARE 保证后续可用 Bitmap.createBitmap 做像素裁剪）。失败返回 null。
+ * 透明通道：自带 alpha 的图原样保留；被压平成白底的无 alpha 图（JPEG、聊天工具转存的 PNG 等）
+ * 自动抠除与边缘连通的近白背景——透明图案不再显示成白方块。
  */
 suspend fun decodeBubbleSource(ctx: Context, uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
-    runCatching {
+    val bmp = runCatching {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.contentResolver, uri)) { dec, info, _ ->
             val m = maxOf(info.size.width, info.size.height)
             if (m > 2048) {
@@ -165,7 +167,58 @@ suspend fun decodeBubbleSource(ctx: Context, uri: Uri): Bitmap? = withContext(Di
             }
             dec.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         }
-    }.getOrNull()
+    }.getOrNull() ?: return@withContext null
+    if (bmp.hasAlpha()) bmp else runCatching { removeWhiteBackdrop(bmp) }.getOrDefault(bmp)
+}
+
+/**
+ * 抠除与边缘连通的近白背景（仅用于完全不含 alpha 通道的压平图，带 alpha 的不动）：
+ * 1) 从四边出发泛洪所有近白像素置透明；2) 与白底区相邻的过渡像素按亮度恢复软边——
+ * 前景-白底混合下 α = 255 − min(R,G,B) 对中性色精确、对彩色近似。描边缺口连通的内部
+ * 白色随泛洪一并抠掉（与真透明原图行为一致）；实心图案内部的白色不与边缘连通，不受影响。
+ */
+private fun removeWhiteBackdrop(src: Bitmap): Bitmap {
+    val out = src.copy(Bitmap.Config.ARGB_8888, true) ?: return src
+    val w = out.width; val h = out.height
+    val px = IntArray(w * h)
+    out.getPixels(px, 0, w, 0, 0, w, h)
+    val state = ByteArray(w * h) // 0=前景未访问 1=白底(透明)
+    val stack = IntArray(w * h)
+    var sp = 0
+    fun nearWhite(c: Int): Boolean {
+        val r = c shr 16 and 0xFF; val g = c shr 8 and 0xFF; val b = c and 0xFF
+        return r >= 242 && g >= 242 && b >= 242
+    }
+    fun seed(i: Int) { if (state[i].toInt() == 0 && nearWhite(px[i])) { state[i] = 1; stack[sp++] = i } }
+    for (x in 0 until w) { seed(x); seed((h - 1) * w + x) }
+    for (y in 0 until h) { seed(y * w); seed(y * w + w - 1) }
+    val seeds = sp // 泛洪会清零栈指针，先快照：0 = 四边全无近白像素（如照片）——不动
+    while (sp > 0) {
+        val i = stack[--sp]
+        val x = i % w; val y = i / w
+        if (x > 0) seed(i - 1)
+        if (x < w - 1) seed(i + 1)
+        if (y > 0) seed(i - w)
+        if (y < h - 1) seed(i + w)
+    }
+    if (seeds == 0) return out
+    // 白底置透明 + 软边：与白底区相邻（含对角）的前景像素按亮度定 alpha；紧邻的 JPEG 振铃噪声并入白底
+    for (y in 0 until h) for (x in 0 until w) {
+        val i = y * w + x
+        if (state[i].toInt() == 1) { px[i] = px[i] and 0x00FFFFFF; continue }
+        var adj = false
+        outer@ for (dy in -1..1) for (dx in -1..1) {
+            val nx = x + dx; val ny = y + dy
+            if (nx in 0 until w && ny in 0 until h && state[ny * w + nx].toInt() == 1) { adj = true; break@outer }
+        }
+        if (!adj) continue
+        val c = px[i]
+        val mn = minOf(c shr 16 and 0xFF, c shr 8 and 0xFF, c and 0xFF)
+        if (mn >= 242) { state[i] = 1; px[i] = px[i] and 0x00FFFFFF }
+        else px[i] = (c and 0x00FFFFFF) or ((255 - mn).coerceIn(0, 255) shl 24)
+    }
+    out.setPixels(px, 0, w, 0, 0, w, h)
+    return out
 }
 
 /**
