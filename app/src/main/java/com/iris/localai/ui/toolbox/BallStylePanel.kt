@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -343,23 +344,28 @@ private fun PresetDirs(angle: Float, onAngle: (Float) -> Unit) {
 /** 0-360° 自由角度环（CSS 约定：0° 向上、顺时针）。 */
 @Composable
 private fun AngleDial(angle: Float, onAngle: (Float) -> Unit) {
+    // DrawScope 内不能读 CompositionLocal，先在 Composable 上下文取出
+    val track = Iris.colors.surfaceVariant
+    val needle = Iris.colors.accent
+    val hub = Iris.colors.text
     Canvas(
         Modifier.size(64.dp).pointTo { o, sz -> onAngle(angleAt(o, sz)) },
     ) {
         val r = size.minDimension / 2f
         val cx = size.width / 2f; val cy = size.height / 2f
-        drawCircle(Iris.colors.surfaceVariant, radius = r)
+        drawCircle(track, radius = r)
         val rad = Math.toRadians(angle.toDouble())
         val dx = sin(rad).toFloat(); val dy = -cos(rad).toFloat()
-        drawLine(Iris.colors.accent, Offset(cx, cy), Offset(cx + dx * r * 0.82f, cy + dy * r * 0.82f), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
-        drawCircle(Iris.colors.accent, radius = 5.dp.toPx(), center = Offset(cx + dx * r * 0.82f, cy + dy * r * 0.82f))
-        drawCircle(Iris.colors.text, radius = 3.dp.toPx(), center = Offset(cx, cy))
+        drawLine(needle, Offset(cx, cy), Offset(cx + dx * r * 0.82f, cy + dy * r * 0.82f), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+        drawCircle(needle, radius = 5.dp.toPx(), center = Offset(cx + dx * r * 0.82f, cy + dy * r * 0.82f))
+        drawCircle(hub, radius = 3.dp.toPx(), center = Offset(cx, cy))
     }
 }
 
 /** 径向渐变中心点（可拖可点，实时渲染径向预览）。 */
 @Composable
 private fun CenterPad(spec: BallColorSpec, onCenter: (Float, Float) -> Unit) {
+    val dot = Iris.colors.accent
     Canvas(
         Modifier.size(84.dp).clip(RoundedCornerShape(12.dp)).pointTo { o, sz ->
             onCenter((o.x / sz.width).coerceIn(0f, 1f), (o.y / sz.height).coerceIn(0f, 1f))
@@ -371,7 +377,7 @@ private fun CenterPad(spec: BallColorSpec, onCenter: (Float, Float) -> Unit) {
         drawIntoCanvas { c -> c.nativeCanvas.drawRoundRect(rect, 12.dp.toPx(), 12.dp.toPx(), p) }
         val cx = spec.centerX * size.width; val cy = spec.centerY * size.height
         drawCircle(Color.White, radius = 6.dp.toPx(), center = Offset(cx, cy), style = Stroke(width = 2.dp.toPx()))
-        drawCircle(Iris.colors.accent, radius = 3.dp.toPx(), center = Offset(cx, cy))
+        drawCircle(dot, radius = 3.dp.toPx(), center = Offset(cx, cy))
     }
 }
 
