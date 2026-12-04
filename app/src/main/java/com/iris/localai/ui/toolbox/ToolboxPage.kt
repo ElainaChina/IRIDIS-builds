@@ -59,6 +59,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.iris.localai.I18n
 import com.iris.localai.R
+import com.iris.localai.data.BallColorSpec
+import com.iris.localai.data.FloatingBallColorConfig
 import com.iris.localai.floating.FloatingService
 import com.iris.localai.ui.chat.ChatViewModel
 import com.iris.localai.ui.components.IrisButton
@@ -151,9 +153,10 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
         SwitchRow(I18n.s(R.string.v31_fl_set_peek), st.floatPeek) { on -> chat.updateSettings { it.copy(floatPeek = on) } }
         SliderRow(I18n.s(R.string.v31_fl_set_size), st.floatSize.toFloat(), 40f..64f, "${st.floatSize} dp", steps = 5) { v -> chat.updateSettings { it.copy(floatSize = v.toInt()) } }
         Divider()
-        // 3.2.4 悬浮球自定义（简约模式）：自选图片圆形裁剪 / 背景色 / 恢复默认。
+        // 3.2.4 悬浮球自定义（简约模式）：自选图片圆形裁剪 / 颜色自定义 / 恢复默认。
         // 选完图立即在回调里解码（ImageDecoder：自动 EXIF 旋转、兼容 HEIC、软件位图保留透明通道），
         // 失败弹 Toast 明确告知，成功才弹裁剪框——不再有"选完没反应"的静默路径。
+        // v325 颜色自定义：背景 / 图标 / 眼睛三层独立纯色或渐变；未自定义时用旧 floatColor 或品牌默认作初始值。
         val scope = rememberCoroutineScope()
         var cropBmp by remember { mutableStateOf<Bitmap?>(null) }
         var colorOpen by remember { mutableStateOf(false) }
@@ -170,10 +173,10 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
             pickBubble.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
         })
         Divider()
-        SettingsRow(I18n.s(R.string.v323_fl_color), subtitle = I18n.s(R.string.v323_fl_color_sub), icon = IrisIcons.Palette, onClick = { colorOpen = true })
+        SettingsRow(I18n.s(R.string.v325_fl_color), subtitle = I18n.s(R.string.v325_fl_color_sub), icon = IrisIcons.Palette, onClick = { colorOpen = true })
         Divider()
         SettingsRow(I18n.s(R.string.v323_fl_reset), subtitle = I18n.s(R.string.v323_fl_reset_sub), onClick = {
-            chat.updateSettings { it.copy(floatIconPath = null, floatColor = null) }
+            chat.updateSettings { it.copy(floatIconPath = null, floatColor = null, floatStyle = null) }
         })
         cropBmp?.let { bmp ->
             BubbleCropDialog(bmp) { path ->
@@ -182,7 +185,13 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
             }
         }
         if (colorOpen) {
-            BubbleColorDialog(st.floatColor, onPick = { c -> chat.updateSettings { it.copy(floatColor = c) } }, onDismiss = { colorOpen = false })
+            BallStyleDialog(
+                config = st.floatStyle ?: st.floatColor?.takeIf { it != 0L }
+                    ?.let { FloatingBallColorConfig(background = BallColorSpec(color = it)) }
+                    ?: FloatingBallColorConfig(),
+                onApply = { cfg -> chat.updateSettings { it.copy(floatStyle = cfg) } },
+                onDismiss = { colorOpen = false },
+            )
         }
     }
     SectionTitle(I18n.s(R.string.v31_fl_set_menu))

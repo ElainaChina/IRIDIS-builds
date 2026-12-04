@@ -16,6 +16,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.media.MediaRecorder
@@ -48,6 +49,7 @@ import com.iris.localai.agent.gui.android.AccessibilityGuiDevice
 import com.iris.localai.agent.gui.android.GuiOcrProvider
 import com.iris.localai.agent.gui.android.IrisAccessibilityService
 import com.iris.localai.data.ThemeMode
+import com.iris.localai.data.FloatingBallColorConfig
 import com.iris.localai.engine.EngineState
 import com.iris.localai.engine.GenEvent
 import com.iris.localai.engine.GenOwner
@@ -205,6 +207,24 @@ object FloatingLogic {
 }
 
 /**
+ * 悬浮球自绘 View（v325）：背景圆 → 身体描边 → 眼睛三层，按 FloatingBallColorConfig 着色（BallRender）。
+ * 替代旧 ImageView + ColorFilter 方案，图标与眼睛可分别上纯色/渐变；触摸逻辑仍由外部处理。
+ */
+private class BallView(context: Context) : View(context) {
+    var cfg: FloatingBallColorConfig? = null
+    var legacyColor: Long? = null
+    var icon: Bitmap? = null
+    private var masks: Pair<Bitmap, Bitmap>? = null
+
+    override fun onDraw(c: Canvas) {
+        val px = width.toFloat()
+        if (px <= 0f) return
+        val m = masks ?: BallRender.masks(context).also { masks = it }
+        BallRender.drawBall(c, px, cfg, legacyColor, icon, m)
+    }
+}
+
+/**
  * 3.0 悬浮窗：屏幕边上一颗小球，点开是面板——AI 翻译、同声传译（麦克风 → 识别 → 翻译字幕）、识屏（读屏幕文字让模型讲要点）、
  * 漫画翻译（截屏 OCR，把译文贴回气泡位置）、网页搜索、问 AI。需要「显示在其他应用上层」权限；识屏 / 漫画还要开 IRIDIS 无障碍。
  * 用普通 View 写（没有 Activity 生命周期），配色取 App 主题。
@@ -282,7 +302,7 @@ class FloatingService : Service() {
     @SuppressLint("ClickableViewAccessibility")
     private fun showBubble() {
         val size = dp(container.settings.current.floatSize.coerceIn(36, 72).toFloat())
-        val v = ImageView(this).apply {
+        val v = BallView(this).apply {
             elevation = dp(6f).toFloat()
             alpha = 0f; scaleX = 0.4f; scaleY = 0.4f
             contentDescription = "小海兔AI"
@@ -348,8 +368,8 @@ class FloatingService : Service() {
             var lookKey = ""
             container.settings.settings.collect { st ->
                 val px = dp(st.floatSize.coerceIn(36, 72).toFloat())
-                val b = bubble as? ImageView ?: return@collect
-                val key = "${st.floatSize}|${st.floatIconPath}|${st.floatColor}"
+                val b = bubble as? BallView ?: return@collect
+                val key = "${st.floatSize}|${st.floatIconPath}|${st.floatColor}|${st.floatStyle}"
                 if (key == lookKey) return@collect
                 lookKey = key
                 if (bubbleLp.width != px) {
@@ -362,24 +382,13 @@ class FloatingService : Service() {
         }
     }
 
-    /** 悬浮球外观：自选图片（圆形裁剪的 PNG）或默认品牌图标；背景 = 单色 / 透明 / 默认品牌渐变。 */
-    private fun applyBubbleLook(v: ImageView, px: Int) {
+    /** 悬浮球外观：自选图片（圆形裁剪的 PNG）优先；默认图标按 floatStyle 三层着色（背景 / 图标 / 眼睛），未自定义时走旧 floatColor 或品牌默认。 */
+    private fun applyBubbleLook(v: BallView, px: Int) {
         val st = container.settings.current
-        val bmp = st.floatIconPath?.let { decodeBubbleBitmap(java.io.File(it), px) }
-        if (bmp != null) {
-            v.setImageBitmap(bmp)
-            v.colorFilter = null
-            val pad = px / 10; v.setPadding(pad, pad, pad, pad)
-        } else {
-            v.setImageResource(R.drawable.ic_iris_mark)
-            v.setColorFilter(android.graphics.Color.WHITE)
-            val pad = px / 4; v.setPadding(pad, pad, pad, pad)
-        }
-        v.background = when {
-            st.floatColor != null -> GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(st.floatColor.toInt()) }
-            bmp == null -> GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
-            else -> null
-        }
+        v.icon = st.floatIconPath?.let { decodeBubbleBitmap(java.io.File(it), px) }
+        v.cfg = st.floatStyle
+        v.legacyColor = st.floatColor
+        v.invalidate()
         if (::bubbleLp.isInitialized) { bubbleLp.width = px; bubbleLp.height = px }
     }
 

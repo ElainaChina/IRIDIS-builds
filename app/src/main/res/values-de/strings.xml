@@ -2542,4 +2542,26 @@
     <string name="b323_n4">Aufgeräumtes Seitenmenü: Der Modelle-Knopf ist weg (über „Verwalten“ im Modellmenü oben erreichbar), die übrigen Knöpfe sind gleichmäßig verteilt.</string>
     <string name="b323_n5">Behoben: Beim Scrollen in „Über“ und anderen Einstellungsseiten schien oben Text um Zurück-Knopf und Titel durch.</string>
     <string name="b323_n6">Drei alte, nur nicht-kommerziell nutzbare Stimmen entfernt (Xiaoya, Biaobei, ZipVoice); geladene Dateien werden aufgeräumt. Geklonte Stimmen spricht jetzt ZONOS3.</string>
+    <string name="v325_fl_color">Farben</string>
+    <string name="v325_fl_color_sub">Hintergrund, Symbol &amp; Augen: einfarbig oder Verlauf</string>
+    <string name="v325_style_title">Ballfarben anpassen</string>
+    <string name="v325_item_bg">Hintergrund</string>
+    <string name="v325_item_icon">Symbol</string>
+    <string name="v325_item_eye">Augen</string>
+    <string name="v325_mode_solid">Einfarbig</string>
+    <string name="v325_mode_gradient">Verlauf</string>
+    <string name="v325_default_label">Standard</string>
+    <string name="v325_current_label">Aktuell</string>
+    <string name="v325_reset_this">Zurücksetzen</string>
+    <string name="v325_linear">Linear</string>
+    <string name="v325_radial">Radial</string>
+    <string name="v325_angle">Winkel</string>
+    <string name="v325_stops_switch">Mehrere Farbstopps</string>
+    <string name="v325_stop_a">Farbe A</string>
+    <string name="v325_stop_b">Farbe B</string>
+    <string name="v325_stop_add">Farbstopp hinzufügen</string>
+    <string name="v325_css_hint">CSS-Code</string>
+    <string name="v325_copy">Kopieren</string>
+    <string name="v325_copied">Kopiert</string>
+    <string name="v325_done">Fertig</string>
 </resources>

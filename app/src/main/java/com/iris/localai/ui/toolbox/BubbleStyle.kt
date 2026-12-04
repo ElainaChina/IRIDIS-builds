@@ -7,11 +7,8 @@ import android.graphics.RectF
 import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,13 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -52,7 +46,6 @@ import com.iris.localai.I18n
 import com.iris.localai.R
 import com.iris.localai.ui.components.IrisButton
 import com.iris.localai.ui.components.IrisButtonStyle
-import com.iris.localai.ui.components.IrisDialog
 import com.iris.localai.ui.theme.Iris
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -61,17 +54,11 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * 3.2.4 悬浮球自定义（简约模式）：圆形裁剪自选图片 + 背景色选择。
+ * 3.2.4 悬浮球自定义（简约模式）：圆形裁剪自选图片。
  * 裁剪在应用内完成，输出 256px 圆形透明 PNG 存到 filesDir/floating/bubble.png；
  * FloatingService 直接按路径解码显示，失败自动回退默认品牌图标。
+ * （v325 起颜色自定义迁往 [BallStyleDialog]：背景/图标/眼睛三层独立纯色或渐变。）
  */
-
-/** 背景色候选（不含「默认渐变」与「无背景」两个特殊项）。 */
-private val BUBBLE_COLORS = listOf(
-    0xFFFFFFFFL, 0xFFF3F5FAL, 0xFF1A1D22L, 0xFF5660F0L,
-    0xFF18B4D2L, 0xFF2E9E6BL, 0xFFE8A13AL, 0xFFE5646CL,
-    0xFF9B6DE8L, 0xFF74A4F4L,
-)
 
 /** 悬浮球图案圆形裁剪。完成返回落盘路径（null = 取消）。[src] 已在页面侧解码完成（含透明通道）。 */
 @Composable
@@ -160,66 +147,6 @@ fun BubbleCropDialog(src: Bitmap, onDone: (String?) -> Unit) {
                     )
                 }
             }
-        }
-    }
-}
-
-/** 悬浮球背景色选择：默认品牌渐变 / 无背景 / 一组预置色。 */
-@Composable
-fun BubbleColorDialog(current: Long?, onPick: (Long?) -> Unit, onDismiss: () -> Unit) {
-    val entries = buildList {
-        add((I18n.s(R.string.v323_color_default) to null) to (current == null))
-        add((I18n.s(R.string.v323_color_none) to 0x00000000L) to (current == 0x00000000L))
-        BUBBLE_COLORS.forEach { c -> add((null to c) to (current == c)) }
-    }
-    IrisDialog(
-        onDismiss = onDismiss,
-        title = I18n.s(R.string.v323_fl_color),
-        confirmText = I18n.s(R.string.v323_crop_done),
-        onConfirm = { onDismiss() },
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            entries.chunked(4).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    row.forEach { (entry, selected) ->
-                        val (label, value) = entry
-                        ColorSwatch(
-                            label, value, selected,
-                            Modifier.weight(1f),
-                        ) { onPick(value); onDismiss() }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ColorSwatch(label: String?, value: Long?, selected: Boolean, modifier: Modifier = Modifier, onTap: () -> Unit) {
-    val color = value?.let { Color(it) }
-    val bg: Modifier = when {
-        color != null -> Modifier.background(color)
-        else -> Modifier.background(Brush.linearGradient(listOf(Color(0xFF5660F0), Color(0xFF18B4D2))))
-    }
-    Box(
-        modifier
-            .height(40.dp)
-            .clip(CircleShape)
-            .then(bg)
-            .then(
-                if (selected) Modifier.border(2.dp, Iris.colors.accent, CircleShape)
-                else Modifier.border(1.dp, Iris.colors.text.copy(alpha = 0.15f), CircleShape)
-            )
-            .clickable(onClick = onTap),
-        contentAlignment = Alignment.Center,
-    ) {
-        label?.let {
-            val lum = color?.luminance() ?: 0.5f
-            Text(
-                it,
-                style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
-                color = if (lum > 0.6f) Color(0xFF22262C) else Color.White,
-            )
         }
     }
 }

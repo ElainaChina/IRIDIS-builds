@@ -2556,4 +2556,26 @@
     <string name="v323_icon_fail">圖片載入失敗，請換一張圖片試試</string>
     <string name="v323_color_default">預設</string>
     <string name="v323_color_none">無</string>
+    <string name="v325_fl_color">顏色自訂</string>
+    <string name="v325_fl_color_sub">背景、圖示與眼睛，純色或漸層</string>
+    <string name="v325_style_title">自訂懸浮球顏色</string>
+    <string name="v325_item_bg">背景</string>
+    <string name="v325_item_icon">圖示</string>
+    <string name="v325_item_eye">眼睛</string>
+    <string name="v325_mode_solid">純色</string>
+    <string name="v325_mode_gradient">漸層</string>
+    <string name="v325_default_label">預設</string>
+    <string name="v325_current_label">目前</string>
+    <string name="v325_reset_this">重設預設</string>
+    <string name="v325_linear">線性</string>
+    <string name="v325_radial">徑向</string>
+    <string name="v325_angle">角度</string>
+    <string name="v325_stops_switch">多色標</string>
+    <string name="v325_stop_a">顏色 A</string>
+    <string name="v325_stop_b">顏色 B</string>
+    <string name="v325_stop_add">新增色標</string>
+    <string name="v325_css_hint">CSS 程式碼</string>
+    <string name="v325_copy">複製</string>
+    <string name="v325_copied">已複製</string>
+    <string name="v325_done">完成</string>
 </resources>

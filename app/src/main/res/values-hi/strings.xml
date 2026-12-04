@@ -2542,4 +2542,26 @@
     <string name="b323_n4">साइड मेन्यू साफ़: “मॉडल” बटन हटाया गया (ऊपर मॉडल मेन्यू में “प्रबंधित करें” से खोलें), बाकी बटन बराबर दूरी पर।</string>
     <string name="b323_n5">सुधार: “के बारे में” और अन्य सेटिंग पेज स्क्रॉल करने पर ऊपर बैक बटन और शीर्षक के आसपास टेक्स्ट नहीं दिखेगा।</string>
     <string name="b323_n6">केवल गैर-व्यावसायिक उपयोग वाली तीन पुरानी आवाज़ें (Xiaoya, Biaobei, ZipVoice) हटाई गईं; डाउनलोड की गई फ़ाइलें अपने-आप साफ़ होंगी। क्लोन आवाज़ें अब ZONOS3 बोलेगा।</string>
+    <string name="v325_fl_color">रंग</string>
+    <string name="v325_fl_color_sub">बैकग्राउंड, आइकन और आंखें: ठोस या ग्रेडिएंट</string>
+    <string name="v325_style_title">बॉल के रंग बदलें</string>
+    <string name="v325_item_bg">बैकग्राउंड</string>
+    <string name="v325_item_icon">आइकन</string>
+    <string name="v325_item_eye">आंखें</string>
+    <string name="v325_mode_solid">ठोस</string>
+    <string name="v325_mode_gradient">ग्रेडिएंट</string>
+    <string name="v325_default_label">डिफ़ॉल्ट</string>
+    <string name="v325_current_label">वर्तमान</string>
+    <string name="v325_reset_this">रीसेट</string>
+    <string name="v325_linear">रैखिक</string>
+    <string name="v325_radial">त्रिज्यीक</string>
+    <string name="v325_angle">कोण</string>
+    <string name="v325_stops_switch">एकाधिक रंग-विराम</string>
+    <string name="v325_stop_a">रंग A</string>
+    <string name="v325_stop_b">रंग B</string>
+    <string name="v325_stop_add">रंग-विराम जोड़ें</string>
+    <string name="v325_css_hint">CSS कोड</string>
+    <string name="v325_copy">कॉपी</string>
+    <string name="v325_copied">कॉपी हो गया</string>
+    <string name="v325_done">पूर्ण</string>
 </resources>

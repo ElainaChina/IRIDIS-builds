@@ -2557,4 +2557,27 @@
     <string name="v323_icon_fail">图片加载失败，请换一张图片试试</string>
     <string name="v323_color_default">默认</string>
     <string name="v323_color_none">无</string>
+    <!-- v325 悬浮球颜色自定义 -->
+    <string name="v325_fl_color">颜色自定义</string>
+    <string name="v325_fl_color_sub">背景、图标与眼睛，纯色或渐变</string>
+    <string name="v325_style_title">自定义悬浮球颜色</string>
+    <string name="v325_item_bg">背景</string>
+    <string name="v325_item_icon">图标</string>
+    <string name="v325_item_eye">眼睛</string>
+    <string name="v325_mode_solid">纯色</string>
+    <string name="v325_mode_gradient">渐变</string>
+    <string name="v325_default_label">默认</string>
+    <string name="v325_current_label">当前</string>
+    <string name="v325_reset_this">重置默认</string>
+    <string name="v325_linear">线性</string>
+    <string name="v325_radial">径向</string>
+    <string name="v325_angle">角度</string>
+    <string name="v325_stops_switch">多色标</string>
+    <string name="v325_stop_a">颜色 A</string>
+    <string name="v325_stop_b">颜色 B</string>
+    <string name="v325_stop_add">添加色标</string>
+    <string name="v325_css_hint">CSS 代码</string>
+    <string name="v325_copy">复制</string>
+    <string name="v325_copied">已复制</string>
+    <string name="v325_done">完成</string>
 </resources>

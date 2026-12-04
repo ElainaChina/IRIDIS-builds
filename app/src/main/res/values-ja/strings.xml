@@ -2542,4 +2542,26 @@
     <string name="b323_n4">サイドメニューを整理：「モデル」ボタンを削除（上部のモデル名メニューの「管理」から開けます）、他のボタンを均等に配置。</string>
     <string name="b323_n5">修正：「情報」などの設定ページをスクロールすると、上部の戻るボタンやタイトルの周りに文字が見えていた問題。</string>
     <string name="b323_n6">非商用限定の旧音声3つ（Xiaoya・Biaobei・ZipVoice）を削除し、ダウンロード済みのものは自動で片付けます。クローン音声は ZONOS3 が読み上げます。</string>
+    <string name="v325_fl_color">カラー</string>
+    <string name="v325_fl_color_sub">背景・アイコン・目：単色またはグラデーション</string>
+    <string name="v325_style_title">ボールの色をカスタマイズ</string>
+    <string name="v325_item_bg">背景</string>
+    <string name="v325_item_icon">アイコン</string>
+    <string name="v325_item_eye">目</string>
+    <string name="v325_mode_solid">単色</string>
+    <string name="v325_mode_gradient">グラデーション</string>
+    <string name="v325_default_label">デフォルト</string>
+    <string name="v325_current_label">現在</string>
+    <string name="v325_reset_this">リセット</string>
+    <string name="v325_linear">線形</string>
+    <string name="v325_radial">円形</string>
+    <string name="v325_angle">角度</string>
+    <string name="v325_stops_switch">複数カラーストップ</string>
+    <string name="v325_stop_a">カラー A</string>
+    <string name="v325_stop_b">カラー B</string>
+    <string name="v325_stop_add">カラーストップを追加</string>
+    <string name="v325_css_hint">CSS コード</string>
+    <string name="v325_copy">コピー</string>
+    <string name="v325_copied">コピーしました</string>
+    <string name="v325_done">完了</string>
 </resources>

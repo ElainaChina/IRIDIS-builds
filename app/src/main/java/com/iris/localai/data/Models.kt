@@ -202,6 +202,62 @@ data class LocalModel(
 @Serializable
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** 悬浮球颜色层：纯色或渐变。 */
+@Serializable
+enum class BallColorMode { SOLID, GRADIENT }
+
+/** 渐变类型：线性（带 0-360° 角度）/ 径向（带中心点）。 */
+@Serializable
+enum class BallGradientType { LINEAR, RADIAL }
+
+/** 多色标：位置 0..1 + ARGB 颜色。列表 ≥2 项时优先于 colorA/colorB。 */
+@Serializable
+data class BallColorStop(val pos: Float, val color: Long)
+
+/**
+ * 一层颜色的完整定义（悬浮球背景 / 图标 / 眼睛通用）。
+ * [angle] 为 CSS 约定：0° = 向上、顺时针增加、135° = 左上→右下；[centerX]/[centerY] 为径向渐变中心（0..1）。
+ */
+@Serializable
+data class BallColorSpec(
+    val mode: BallColorMode = BallColorMode.SOLID,
+    /** 纯色模式的颜色（ARGB Long）。 */
+    val color: Long = 0xFFFFFFFFL,
+    /** 渐变起始色 A（无 [stops] 时与 [colorB] 组成双色渐变）。 */
+    val colorA: Long = 0xFF3A7BD5L,
+    /** 渐变结束色 B。 */
+    val colorB: Long = 0xFF00D2FFL,
+    val gradientType: BallGradientType = BallGradientType.LINEAR,
+    val angle: Float = 135f,
+    val centerX: Float = 0.5f,
+    val centerY: Float = 0.5f,
+    /** 可选多色标；≥2 项时优先生效。 */
+    val stops: List<BallColorStop> = emptyList(),
+) {
+    companion object {
+        /** 图标 / 眼睛默认：纯白。 */
+        val White = BallColorSpec(color = 0xFFFFFFFFL)
+        /** 背景默认：品牌蓝渐变 #3A7BD5 → #00D2FF（左上 → 右下）。 */
+        val Brand = BallColorSpec(
+            mode = BallColorMode.GRADIENT,
+            colorA = 0xFF3A7BD5L,
+            colorB = 0xFF00D2FFL,
+            angle = 135f,
+        )
+    }
+}
+
+/**
+ * 悬浮球颜色自定义配置（v325）：背景 / 图标（描边）/ 眼睛三层，各自独立支持纯色与渐变。
+ * 存在自定义图片（floatIconPath）时图案整体由图片承担，iconColor / eyeColor 不参与绘制（背景仍生效）。
+ */
+@Serializable
+data class FloatingBallColorConfig(
+    val background: BallColorSpec = BallColorSpec.Brand,
+    val iconColor: BallColorSpec = BallColorSpec.White,
+    val eyeColor: BallColorSpec = BallColorSpec.White,
+)
+
 @Serializable
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
@@ -444,6 +500,8 @@ data class AppSettings(
     val floatIconPath: String? = null,
     /** Beta3.1 悬浮球自定义：背景色（ARGB）；null = 默认品牌渐变；0x00000000L = 无背景（透明图片直接显形）。 */
     val floatColor: Long? = null,
+    /** v325 悬浮球颜色自定义：三层颜色配置（背景 / 图标 / 眼睛，纯色或渐变）；null = 未自定义（沿用 floatColor 或品牌默认）。 */
+    val floatStyle: FloatingBallColorConfig? = null,
     /** 自定义提示词：键 = [com.iris.localai.prompts.PromptKey.id]，值 = 用户改写的文本（空 = 用默认）。 */
     val promptOverrides: Map<String, String> = emptyMap(),
     /** 彩蛋：已发现的彩蛋 id。 */

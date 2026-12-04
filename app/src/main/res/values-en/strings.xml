@@ -2556,4 +2556,26 @@
     <string name="v323_icon_fail">Couldn\'t load that picture — try another one</string>
     <string name="v323_color_default">Default</string>
     <string name="v323_color_none">None</string>
+    <string name="v325_fl_color">Colors</string>
+    <string name="v325_fl_color_sub">Background, icon &amp; eyes: solid or gradient</string>
+    <string name="v325_style_title">Customize ball colors</string>
+    <string name="v325_item_bg">Background</string>
+    <string name="v325_item_icon">Icon</string>
+    <string name="v325_item_eye">Eyes</string>
+    <string name="v325_mode_solid">Solid</string>
+    <string name="v325_mode_gradient">Gradient</string>
+    <string name="v325_default_label">Default</string>
+    <string name="v325_current_label">Current</string>
+    <string name="v325_reset_this">Reset</string>
+    <string name="v325_linear">Linear</string>
+    <string name="v325_radial">Radial</string>
+    <string name="v325_angle">Angle</string>
+    <string name="v325_stops_switch">Multi-stops</string>
+    <string name="v325_stop_a">Color A</string>
+    <string name="v325_stop_b">Color B</string>
+    <string name="v325_stop_add">Add stop</string>
+    <string name="v325_css_hint">CSS code</string>
+    <string name="v325_copy">Copy</string>
+    <string name="v325_copied">Copied</string>
+    <string name="v325_done">Done</string>
 </resources>

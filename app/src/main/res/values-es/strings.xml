@@ -2542,4 +2542,26 @@
     <string name="b323_n4">Menú lateral más ordenado: se quitó el botón Modelos (ábrelo desde Gestionar en el menú del modelo arriba) y los demás botones quedan parejos.</string>
     <string name="b323_n5">Corregido: al desplazar Acerca de y otros ajustes, el texto ya no asoma junto al botón Atrás y el título.</string>
     <string name="b323_n6">Se quitaron tres voces antiguas solo para uso no comercial (Xiaoya, Biaobei, ZipVoice); las descargadas se limpian solas. Las voces clonadas ahora las lee ZONOS3.</string>
+    <string name="v325_fl_color">Colores</string>
+    <string name="v325_fl_color_sub">Fondo, icono y ojos: sólido o degradado</string>
+    <string name="v325_style_title">Personalizar colores</string>
+    <string name="v325_item_bg">Fondo</string>
+    <string name="v325_item_icon">Icono</string>
+    <string name="v325_item_eye">Ojos</string>
+    <string name="v325_mode_solid">Sólido</string>
+    <string name="v325_mode_gradient">Degradado</string>
+    <string name="v325_default_label">Predeterminado</string>
+    <string name="v325_current_label">Actual</string>
+    <string name="v325_reset_this">Restablecer</string>
+    <string name="v325_linear">Lineal</string>
+    <string name="v325_radial">Radial</string>
+    <string name="v325_angle">Ángulo</string>
+    <string name="v325_stops_switch">Varias paradas</string>
+    <string name="v325_stop_a">Color A</string>
+    <string name="v325_stop_b">Color B</string>
+    <string name="v325_stop_add">Añadir parada</string>
+    <string name="v325_css_hint">Código CSS</string>
+    <string name="v325_copy">Copiar</string>
+    <string name="v325_copied">Copiado</string>
+    <string name="v325_done">Listo</string>
 </resources>
