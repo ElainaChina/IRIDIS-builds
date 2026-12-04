@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 本地编译门禁一键安装（沙箱重置后重跑即可）
-# 用法: bash scripts/dev-setup.sh
+# 用法: bash scripts/dev-setup.sh（脚本幂等，中断后直接重跑续上）
 set -e
 SDK=${ANDROID_SDK_ROOT:-$HOME/android-sdk}
 CMDLINE="commandlinetools-linux-11076708_latest.zip"
@@ -36,6 +36,18 @@ org.gradle.parallel=true
 org.gradle.jvmargs=-Xmx4g
 systemProp.org.gradle.internal.repository.max.retries=5
 EOF
+
+# 沙箱强制走本地代理：curl 会读环境变量而 Java/Gradle 不会，需注入 JVM 代理参数
+if [ -n "$HTTPS_PROXY" ]; then
+  PHOST=$(echo "$HTTPS_PROXY" | sed -E 's|https?://([^:]+):([0-9]+).*|\1|')
+  PPORT=$(echo "$HTTPS_PROXY" | sed -E 's|https?://([^:]+):([0-9]+).*|\2|')
+  grep -q "systemProp.https.proxyHost" "$HOME/.gradle/gradle.properties" 2>/dev/null || \
+    printf 'systemProp.http.proxyHost=%s\nsystemProp.http.proxyPort=%s\nsystemProp.https.proxyHost=%s\nsystemProp.https.proxyPort=%s\n' \
+      "$PHOST" "$PPORT" "$PHOST" "$PPORT" >> "$HOME/.gradle/gradle.properties"
+  # wrapper JVM 在读 gradle.properties 之前就要下载发行包，须用 GRADLE_OPTS 注入
+  export GRADLE_OPTS="-Dhttp.proxyHost=$PHOST -Dhttp.proxyPort=$PPORT -Dhttps.proxyHost=$PHOST -Dhttps.proxyPort=$PPORT"
+fi
+
 ./gradlew :app:compileFullReleaseKotlin
 
 echo "✅ 完成。以后每次改动后跑: ./gradlew :app:compileFullReleaseKotlin"
